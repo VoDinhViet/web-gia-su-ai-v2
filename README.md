@@ -1,5 +1,19 @@
 Welcome to your new TanStack Start app! 
 
+## Team Rules & Workflow
+
+Du an ap dung bo quy tac code va quy trinh lam viec tai:
+
+- `docs/engineering-rules-workflow.md`
+- `CONTRIBUTING.md`
+
+Template va tu dong hoa:
+
+- Pull request template: `.github/pull_request_template.md`
+- Issue templates: `.github/ISSUE_TEMPLATE/*`
+- CI workflow: `.github/workflows/ci.yml`
+- Agent rules: `AGENTS.md` + scoped overrides in `src/routes` and `src/components/ui`
+
 # Getting Started
 
 To run this application:
@@ -202,3 +216,25 @@ Files prefixed with `demo` can be safely deleted. They are there to provide a st
 You can learn more about all of the offerings from TanStack in the [TanStack documentation](https://tanstack.com).
 
 For TanStack Start specific documentation, visit [TanStack Start](https://tanstack.com/start).
+
+## Deploy to Cloudflare Workers
+
+This project is configured to deploy with Wrangler + Cloudflare Vite plugin.
+
+1. Login to Cloudflare:
+
+```bash
+pnpm wrangler login
+```
+
+2. Build and validate deploy config locally:
+
+```bash
+pnpm deploy:dry-run
+```
+
+3. Deploy:
+
+```bash
+pnpm deploy
+```
