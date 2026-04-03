@@ -1,8 +1,10 @@
-import * as React from 'react'
+import { useMutation } from '@tanstack/react-query'
 import { Link, useNavigate } from '@tanstack/react-router'
 import { useForm } from '@tanstack/react-form'
 import { ArrowRightIcon, LoaderCircleIcon } from 'lucide-react'
+import { toast } from 'sonner'
 
+import { sendOtp } from '#/features/auth/api/send-otp.server-fn'
 import { Button } from '#/components/ui/button'
 import {
   Field,
@@ -11,34 +13,58 @@ import {
   FieldLabel,
 } from '#/components/ui/field'
 import { Input } from '#/components/ui/input'
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '#/components/ui/select'
+import { registerReqSchema } from '#/features/auth/schema/register-req-schema'
+import { registerWithEmailPassword } from '#/features/auth/api/register.server-fn'
+import type { OtpVerificationType } from '#/features/auth/schema/verify-otp-req-schema'
 
-const roles = [
-  { value: 'student', label: 'Học sinh' },
-  { value: 'teacher', label: 'Gia sư' },
-  { value: 'parent', label: 'Phụ huynh' },
-] as const
+function getRegisterErrorMessage(error: unknown) {
+  if (error instanceof Error) {
+    return error.message
+  }
+
+  return 'Đăng ký thất bại. Vui lòng thử lại.'
+}
 
 export function RegisterForm() {
-  const [isLoading, setIsLoading] = React.useState(false)
   const navigate = useNavigate()
+  const otpType: OtpVerificationType = 'REGISTRATION'
+  const registerMutation = useMutation({
+    mutationFn: registerWithEmailPassword,
+    onError: (error) => {
+      toast.error(getRegisterErrorMessage(error))
+    },
+  })
+  const sendOtpMutation = useMutation({
+    mutationFn: sendOtp,
+    onError: (error) => {
+      toast.error(getRegisterErrorMessage(error))
+    },
+  })
 
   const form = useForm({
     defaultValues: {
-      fullName: '',
+      full_name: '',
+      username: '',
       email: '',
-      role: '',
+      password: '',
+      confirm_password: '',
+    },
+    validators: {
+      onChange: registerReqSchema,
+      onSubmit: registerReqSchema,
     },
     onSubmit: async ({ value }) => {
-      setIsLoading(true)
-      await new Promise((resolve) => setTimeout(resolve, 1500))
-      setIsLoading(false)
+      registerMutation.reset()
+      sendOtpMutation.reset()
+      await registerMutation.mutateAsync({
+        data: value,
+      })
+      await sendOtpMutation.mutateAsync({
+        data: {
+          email: value.email,
+          type: otpType,
+        },
+      })
       await navigate({
         to: '/verify-otp',
         search: {
@@ -72,15 +98,7 @@ export function RegisterForm() {
       >
         <FieldGroup className="gap-6">
           <form.Field
-            name="fullName"
-            validators={{
-              onChange: ({ value }) => {
-                if (!value.trim()) return { message: 'Vui lòng nhập họ và tên.' }
-                if (value.trim().length < 2)
-                  return { message: 'Họ và tên phải có ít nhất 2 ký tự.' }
-                return undefined
-              },
-            }}
+            name="full_name"
             children={(field) => {
               const isInvalid =
                 field.state.meta.isTouched && field.state.meta.errors.length > 0
@@ -99,7 +117,38 @@ export function RegisterForm() {
                     onBlur={field.handleBlur}
                     onChange={(e) => field.handleChange(e.target.value)}
                     aria-invalid={isInvalid}
-                    disabled={isLoading}
+                    disabled={
+                      registerMutation.isPending || sendOtpMutation.isPending
+                    }
+                  />
+                  {isInvalid && <FieldError errors={field.state.meta.errors} />}
+                </Field>
+              )
+            }}
+          />
+
+          <form.Field
+            name="username"
+            children={(field) => {
+              const isInvalid =
+                field.state.meta.isTouched && field.state.meta.errors.length > 0
+
+              return (
+                <Field data-invalid={isInvalid}>
+                  <FieldLabel htmlFor={field.name}>Tên đăng nhập</FieldLabel>
+                  <Input
+                    id={field.name}
+                    name={field.name}
+                    type="text"
+                    placeholder="nguyenvana"
+                    autoComplete="username"
+                    value={field.state.value}
+                    onBlur={field.handleBlur}
+                    onChange={(e) => field.handleChange(e.target.value)}
+                    aria-invalid={isInvalid}
+                    disabled={
+                      registerMutation.isPending || sendOtpMutation.isPending
+                    }
                   />
                   {isInvalid && <FieldError errors={field.state.meta.errors} />}
                 </Field>
@@ -109,14 +158,6 @@ export function RegisterForm() {
 
           <form.Field
             name="email"
-            validators={{
-              onChange: ({ value }) => {
-                if (!value) return { message: 'Vui lòng nhập email.' }
-                if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))
-                  return { message: 'Vui lòng nhập email hợp lệ.' }
-                return undefined
-              },
-            }}
             children={(field) => {
               const isInvalid =
                 field.state.meta.isTouched && field.state.meta.errors.length > 0
@@ -134,7 +175,9 @@ export function RegisterForm() {
                     onBlur={field.handleBlur}
                     onChange={(e) => field.handleChange(e.target.value)}
                     aria-invalid={isInvalid}
-                    disabled={isLoading}
+                    disabled={
+                      registerMutation.isPending || sendOtpMutation.isPending
+                    }
                   />
                   {isInvalid && <FieldError errors={field.state.meta.errors} />}
                 </Field>
@@ -143,41 +186,57 @@ export function RegisterForm() {
           />
 
           <form.Field
-            name="role"
-            validators={{
-              onChange: ({ value }) => {
-                if (!value) return { message: 'Vui lòng chọn vai trò.' }
-                return undefined
-              },
-            }}
+            name="password"
             children={(field) => {
               const isInvalid =
                 field.state.meta.isTouched && field.state.meta.errors.length > 0
 
               return (
                 <Field data-invalid={isInvalid}>
-                  <FieldLabel htmlFor={field.name}>Vai trò</FieldLabel>
-                  <Select
+                  <FieldLabel htmlFor={field.name}>Mật khẩu</FieldLabel>
+                  <Input
+                    id={field.name}
                     name={field.name}
+                    type="password"
+                    placeholder="••••••••"
+                    autoComplete="new-password"
                     value={field.state.value}
-                    onValueChange={field.handleChange}
-                    disabled={isLoading}
-                  >
-                    <SelectTrigger
-                      id={field.name}
-                      onBlur={field.handleBlur}
-                      aria-invalid={isInvalid}
-                    >
-                      <SelectValue placeholder="Chọn vai trò của bạn" />
-                    </SelectTrigger>
-                    <SelectContent>
-                    {roles.map((role) => (
-                      <SelectItem key={role.value} value={role.value}>
-                        {role.label}
-                      </SelectItem>
-                    ))}
-                    </SelectContent>
-                  </Select>
+                    onBlur={field.handleBlur}
+                    onChange={(e) => field.handleChange(e.target.value)}
+                    aria-invalid={isInvalid}
+                    disabled={
+                      registerMutation.isPending || sendOtpMutation.isPending
+                    }
+                  />
+                  {isInvalid && <FieldError errors={field.state.meta.errors} />}
+                </Field>
+              )
+            }}
+          />
+
+          <form.Field
+            name="confirm_password"
+            children={(field) => {
+              const isInvalid =
+                field.state.meta.isTouched && field.state.meta.errors.length > 0
+
+              return (
+                <Field data-invalid={isInvalid}>
+                  <FieldLabel htmlFor={field.name}>Xác nhận mật khẩu</FieldLabel>
+                  <Input
+                    id={field.name}
+                    name={field.name}
+                    type="password"
+                    placeholder="••••••••"
+                    autoComplete="new-password"
+                    value={field.state.value}
+                    onBlur={field.handleBlur}
+                    onChange={(e) => field.handleChange(e.target.value)}
+                    aria-invalid={isInvalid}
+                    disabled={
+                      registerMutation.isPending || sendOtpMutation.isPending
+                    }
+                  />
                   {isInvalid && <FieldError errors={field.state.meta.errors} />}
                 </Field>
               )
@@ -190,9 +249,16 @@ export function RegisterForm() {
               <Button
                 type="submit"
                 className="mt-2 flex w-full items-center justify-center gap-2 font-bold text-white shadow-lg transition-all hover:opacity-95 active:scale-[0.98]"
-                disabled={!canSubmit || isSubmitting || isLoading}
+                disabled={
+                  !canSubmit ||
+                  isSubmitting ||
+                  registerMutation.isPending ||
+                  sendOtpMutation.isPending
+                }
               >
-                {isSubmitting || isLoading ? (
+                {isSubmitting ||
+                registerMutation.isPending ||
+                sendOtpMutation.isPending ? (
                   <>
                     <LoaderCircleIcon className="size-5 animate-spin" />
                     Đang tạo tài khoản...

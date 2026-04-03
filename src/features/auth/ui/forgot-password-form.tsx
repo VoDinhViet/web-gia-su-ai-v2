@@ -1,24 +1,45 @@
-import * as React from 'react'
+import { useMutation } from '@tanstack/react-query'
 import { Link, useNavigate } from '@tanstack/react-router'
 import { LoaderCircleIcon, SendHorizontalIcon } from 'lucide-react'
 import { useForm } from '@tanstack/react-form'
+import { toast } from 'sonner'
 
+import { sendOtp } from '#/features/auth/api/send-otp.server-fn'
 import { Button } from '#/components/ui/button'
 import { Field, FieldError, FieldGroup, FieldLabel } from '#/components/ui/field'
 import { Input } from '#/components/ui/input'
+import type { OtpVerificationType } from '#/features/auth/schema/verify-otp-req-schema'
+
+function getForgotPasswordErrorMessage(error: unknown) {
+  if (error instanceof Error) {
+    return error.message
+  }
+
+  return 'Gửi OTP thất bại. Vui lòng thử lại.'
+}
 
 export function ForgotPasswordForm() {
-  const [isLoading, setIsLoading] = React.useState(false)
   const navigate = useNavigate()
+  const otpType: OtpVerificationType = 'RESET_PASSWORD'
+  const sendOtpMutation = useMutation({
+    mutationFn: sendOtp,
+    onError: (error) => {
+      toast.error(getForgotPasswordErrorMessage(error))
+    },
+  })
 
   const form = useForm({
     defaultValues: {
       email: '',
     },
     onSubmit: async ({ value }) => {
-      setIsLoading(true)
-      await new Promise((resolve) => setTimeout(resolve, 1200))
-      setIsLoading(false)
+      sendOtpMutation.reset()
+      await sendOtpMutation.mutateAsync({
+        data: {
+          email: value.email,
+          type: otpType,
+        },
+      })
       await navigate({
         to: '/verify-otp',
         search: {
@@ -73,7 +94,7 @@ export function ForgotPasswordForm() {
                     onBlur={field.handleBlur}
                     onChange={(event) => field.handleChange(event.target.value)}
                     aria-invalid={isInvalid}
-                    disabled={isLoading}
+                    disabled={sendOtpMutation.isPending}
                   />
                   {isInvalid && <FieldError errors={field.state.meta.errors} />}
                 </Field>
@@ -87,9 +108,11 @@ export function ForgotPasswordForm() {
               <Button
                 type="submit"
                 className="mt-2 flex w-full items-center justify-center gap-2 font-bold text-white shadow-lg transition-all hover:opacity-95 active:scale-[0.98]"
-                disabled={!canSubmit || isSubmitting || isLoading}
+                disabled={
+                  !canSubmit || isSubmitting || sendOtpMutation.isPending
+                }
               >
-                {isSubmitting || isLoading ? (
+                {isSubmitting || sendOtpMutation.isPending ? (
                   <>
                     <LoaderCircleIcon className="size-5 animate-spin" />
                     Đang gửi OTP...

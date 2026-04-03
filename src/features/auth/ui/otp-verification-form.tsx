@@ -1,9 +1,14 @@
 import * as React from 'react'
-import { Link, useNavigate } from '@tanstack/react-router'
+import { useMutation } from '@tanstack/react-query'
+import { Link, useNavigate, isRedirect } from '@tanstack/react-router'
 import { CheckCircle2Icon, LoaderCircleIcon, RefreshCwIcon } from 'lucide-react'
+import { toast } from 'sonner'
 
+import { sendOtp } from '#/features/auth/api/send-otp.server-fn'
+import { verifyOtp } from '#/features/auth/api/verify-otp.server-fn'
 import { Button } from '#/components/ui/button'
 import { Field, FieldError, FieldGroup, FieldLabel } from '#/components/ui/field'
+import type { OtpVerificationType } from '#/features/auth/schema/verify-otp-req-schema'
 
 const OTP_LENGTH = 6
 
@@ -34,14 +39,43 @@ const flowContent: Record<
   },
 }
 
+const otpTypeByFlow: Record<OtpFlow, OtpVerificationType> = {
+  register: 'REGISTRATION',
+  'reset-password': 'RESET_PASSWORD',
+}
+
+function getOtpErrorMessage(error: unknown) {
+  if (error instanceof Error) {
+    return error.message
+  }
+
+  return 'Xác thực OTP thất bại. Vui lòng thử lại.'
+}
+
 export function OtpVerificationForm({ email, flow }: OtpVerificationFormProps) {
   const navigate = useNavigate()
-  const [isLoading, setIsLoading] = React.useState(false)
   const [isResending, setIsResending] = React.useState(false)
   const [otp, setOtp] = React.useState(Array.from({ length: OTP_LENGTH }, () => ''))
   const [error, setError] = React.useState('')
   const [successMessage, setSuccessMessage] = React.useState('')
   const inputRefs = React.useRef<Array<HTMLInputElement | null>>([])
+  const verifyOtpMutation = useMutation({
+    mutationFn: verifyOtp,
+    onError: (mutationError) => {
+      if (isRedirect(mutationError)) return
+      const message = getOtpErrorMessage(mutationError)
+      setError(message)
+      toast.error(message)
+    },
+  })
+  const sendOtpMutation = useMutation({
+    mutationFn: sendOtp,
+    onError: (mutationError) => {
+      const message = getOtpErrorMessage(mutationError)
+      setError(message)
+      toast.error(message)
+    },
+  })
 
   const content = flowContent[flow]
 
@@ -126,10 +160,16 @@ export function OtpVerificationForm({ email, flow }: OtpVerificationFormProps) {
   }
 
   const handleResendOtp = async () => {
-    setIsResending(true)
     setError('')
     setSuccessMessage('')
-    await new Promise((resolve) => setTimeout(resolve, 1000))
+    setIsResending(true)
+    sendOtpMutation.reset()
+    await sendOtpMutation.mutateAsync({
+      data: {
+        email,
+        type: otpTypeByFlow[flow],
+      },
+    })
     setIsResending(false)
     setSuccessMessage('Mã OTP mới đã được gửi. Vui lòng kiểm tra email của bạn.')
   }
@@ -142,13 +182,18 @@ export function OtpVerificationForm({ email, flow }: OtpVerificationFormProps) {
       return
     }
 
-    setIsLoading(true)
     setError('')
     setSuccessMessage('')
+    verifyOtpMutation.reset()
 
-    await new Promise((resolve) => setTimeout(resolve, 1200))
+    const result = await verifyOtpMutation.mutateAsync({
+      data: {
+        email,
+        otp: otpValue,
+        type: otpTypeByFlow[flow],
+      },
+    })
 
-    setIsLoading(false)
     setSuccessMessage(content.successMessage)
 
     if (flow === 'register') {
@@ -158,7 +203,7 @@ export function OtpVerificationForm({ email, flow }: OtpVerificationFormProps) {
 
     await navigate({
       to: '/reset-password',
-      search: { email },
+      search: { email, reset_token: result?.reset_token },
     })
   }
 
@@ -191,7 +236,9 @@ export function OtpVerificationForm({ email, flow }: OtpVerificationFormProps) {
                   onChange={(event) => handleChange(index, event.target.value)}
                   onKeyDown={(event) => handleKeyDown(index, event)}
                   onPaste={handlePaste}
-                  disabled={isLoading}
+                  disabled={
+                    verifyOtpMutation.isPending || sendOtpMutation.isPending
+                  }
                   className="h-12 rounded-md border border-input bg-background text-center text-lg font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                   aria-label={`OTP digit ${index + 1}`}
                   aria-invalid={Boolean(error)}
@@ -214,9 +261,13 @@ export function OtpVerificationForm({ email, flow }: OtpVerificationFormProps) {
           <Button
             type="submit"
             className="mt-2 flex w-full items-center justify-center gap-2 font-bold text-white shadow-lg transition-all hover:opacity-95 active:scale-[0.98]"
-            disabled={!isOtpComplete || isLoading}
+            disabled={
+              !isOtpComplete ||
+              verifyOtpMutation.isPending ||
+              sendOtpMutation.isPending
+            }
           >
-            {isLoading ? (
+            {verifyOtpMutation.isPending ? (
               <>
                 <LoaderCircleIcon className="size-5 animate-spin" />
                 Đang xác thực...
@@ -231,7 +282,11 @@ export function OtpVerificationForm({ email, flow }: OtpVerificationFormProps) {
             variant="outline"
             className="flex w-full items-center justify-center gap-2"
             onClick={handleResendOtp}
-            disabled={isResending || isLoading}
+            disabled={
+              isResending ||
+              verifyOtpMutation.isPending ||
+              sendOtpMutation.isPending
+            }
           >
             {isResending ? (
               <>

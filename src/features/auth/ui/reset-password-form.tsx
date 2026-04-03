@@ -1,40 +1,75 @@
 import * as React from 'react'
 import { Link, useNavigate } from '@tanstack/react-router'
 import { useForm } from '@tanstack/react-form'
+import { useMutation } from '@tanstack/react-query'
 import { KeyRoundIcon, LoaderCircleIcon } from 'lucide-react'
+import { toast } from 'sonner'
 
+import { resetPassword } from '#/features/auth/api/reset-password.server-fn'
 import { Button } from '#/components/ui/button'
-import { Field, FieldError, FieldGroup, FieldLabel } from '#/components/ui/field'
+import {
+  Field,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from '#/components/ui/field'
 import { Input } from '#/components/ui/input'
 
 type ResetPasswordFormProps = {
   email: string
+  reset_token?: string
 }
 
-export function ResetPasswordForm({ email }: ResetPasswordFormProps) {
+export function ResetPasswordForm({
+  email,
+  reset_token,
+}: ResetPasswordFormProps) {
   const navigate = useNavigate()
-  const [isLoading, setIsLoading] = React.useState(false)
+
+  const resetPasswordMutation = useMutation({
+    mutationFn: resetPassword,
+    onError: (error) => {
+      const msg = error instanceof Error ? error.message : 'Đổi mật khẩu thất bại. Vui lòng thử lại.'
+      toast.error(msg)
+    },
+    onSuccess: () => {
+      toast.success('Mật khẩu tài khoản đã được thay đổi thành công.')
+      navigate({ to: '/login' })
+    },
+  })
+
+  const isLoading = resetPasswordMutation.isPending
 
   const form = useForm({
     defaultValues: {
       password: '',
       confirmPassword: '',
     },
-    onSubmit: async ({ value }) => {
-      setIsLoading(true)
-      await new Promise((resolve) => setTimeout(resolve, 1200))
-      setIsLoading(false)
-      await navigate({ to: '/login' })
-      console.log('Password reset success', { email, password: value.password })
+    onSubmit: ({ value }) => {
+      if (!reset_token) {
+        toast.error('Token xác thực không hợp lệ. Vui lòng thao tác lại từ đầu.')
+        return
+      }
+
+      resetPasswordMutation.mutate({
+        data: {
+          reset_token,
+          new_password: value.password,
+          confirm_password: value.confirmPassword,
+        },
+      })
     },
   })
 
   return (
     <div className="rounded-2xl border border-slate-200/50 bg-white/90 p-8 shadow-[0_8px_32px_-4px_rgba(26,28,30,0.08)] backdrop-blur-xl md:p-10">
       <div className="mb-8">
-        <h2 className="mb-2 text-3xl font-bold tracking-tight text-slate-900">Đặt lại mật khẩu</h2>
+        <h2 className="mb-2 text-3xl font-bold tracking-tight text-slate-900">
+          Đặt lại mật khẩu
+        </h2>
         <p className="text-slate-500">
-          Tạo mật khẩu mới cho tài khoản <span className="font-semibold text-slate-700">{email}</span>.
+          Tạo mật khẩu mới cho tài khoản{' '}
+          <span className="font-semibold text-slate-700">{email}</span>.
         </p>
       </div>
 
@@ -78,7 +113,9 @@ export function ResetPasswordForm({ email }: ResetPasswordFormProps) {
                     aria-invalid={isInvalid}
                     disabled={isLoading}
                   />
-                  {isInvalid ? <FieldError errors={field.state.meta.errors} /> : null}
+                  {isInvalid ? (
+                    <FieldError errors={field.state.meta.errors} />
+                  ) : null}
                 </Field>
               )
             }}
@@ -89,7 +126,8 @@ export function ResetPasswordForm({ email }: ResetPasswordFormProps) {
             validators={{
               onChangeListenTo: ['password'],
               onChange: ({ value, fieldApi }) => {
-                if (!value) return { message: 'Vui lòng xác nhận mật khẩu mới.' }
+                if (!value)
+                  return { message: 'Vui lòng xác nhận mật khẩu mới.' }
                 if (value !== fieldApi.form.getFieldValue('password'))
                   return { message: 'Mật khẩu xác nhận chưa khớp.' }
                 return undefined
@@ -101,7 +139,9 @@ export function ResetPasswordForm({ email }: ResetPasswordFormProps) {
 
               return (
                 <Field data-invalid={isInvalid}>
-                  <FieldLabel htmlFor={field.name}>Xác nhận mật khẩu mới</FieldLabel>
+                  <FieldLabel htmlFor={field.name}>
+                    Xác nhận mật khẩu mới
+                  </FieldLabel>
                   <Input
                     id={field.name}
                     name={field.name}
@@ -114,7 +154,9 @@ export function ResetPasswordForm({ email }: ResetPasswordFormProps) {
                     aria-invalid={isInvalid}
                     disabled={isLoading}
                   />
-                  {isInvalid ? <FieldError errors={field.state.meta.errors} /> : null}
+                  {isInvalid ? (
+                    <FieldError errors={field.state.meta.errors} />
+                  ) : null}
                 </Field>
               )
             }}

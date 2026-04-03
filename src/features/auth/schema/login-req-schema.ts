@@ -1,8 +1,11 @@
 import { z } from 'zod'
 
 export const loginReqSchema = z.object({
-  email: z.string().trim().email('Vui lòng nhập email hợp lệ.'),
-  password: z.string().min(6, 'Mật khẩu phải có ít nhất 6 ký tự.'),
+  username_or_email: z
+    .string()
+    .trim()
+    .min(1, 'Vui lòng nhập email hoặc tên đăng nhập.'),
+  password: z.string().min(8, 'Mật khẩu phải có ít nhất 8 ký tự.'),
 })
 
 export type LoginReq = z.infer<typeof loginReqSchema>

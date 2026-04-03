@@ -1,7 +1,5 @@
-import * as React from 'react'
-import { isAxiosError } from 'axios'
 import { useMutation } from '@tanstack/react-query'
-import { Link, useNavigate } from '@tanstack/react-router'
+import { Link, isRedirect } from '@tanstack/react-router'
 import { useForm } from '@tanstack/react-form'
 import { ArrowRightIcon, LoaderCircleIcon } from 'lucide-react'
 import { toast } from 'sonner'
@@ -29,13 +27,14 @@ export function LoginForm() {
   const loginMutation = useMutation({
     mutationFn: loginWithEmailPassword,
     onError: (error) => {
+      if (isRedirect(error)) return
       toast.error(getLoginErrorMessage(error))
     },
   })
 
   const form = useForm({
     defaultValues: {
-      email: '',
+      username_or_email: '',
       password: '',
     },
     validators: {
@@ -45,9 +44,15 @@ export function LoginForm() {
     onSubmit: async ({ value }) => {
       loginMutation.reset()
 
-      await loginMutation.mutateAsync({
-        data: value,
-      })
+      try {
+        await loginMutation.mutateAsync({
+          data: value,
+        })
+      } catch (error) {
+        if (isRedirect(error)) {
+          throw error
+        }
+      }
     },
   })
 
@@ -73,20 +78,22 @@ export function LoginForm() {
         <FieldGroup className="gap-6">
           {/* Email Field */}
           <form.Field
-            name="email"
+            name="username_or_email"
             children={(field) => {
               const isInvalid =
                 field.state.meta.isTouched && field.state.meta.errors.length > 0
 
               return (
                 <Field data-invalid={isInvalid}>
-                  <FieldLabel htmlFor={field.name}>Địa chỉ Email</FieldLabel>
+                  <FieldLabel htmlFor={field.name}>
+                    Email hoặc tên đăng nhập
+                  </FieldLabel>
                   <Input
                     id={field.name}
                     name={field.name}
-                    type="email"
-                    placeholder="name@example.com"
-                    autoComplete="email"
+                    type="text"
+                    placeholder="name@example.com hoặc nguyenvana"
+                    autoComplete="username"
                     autoFocus
                     value={field.state.value}
                     onBlur={field.handleBlur}

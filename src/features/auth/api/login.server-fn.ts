@@ -5,9 +5,10 @@ import axiosInstance from '#/lib/axios'
 import { loginReqSchema } from '#/features/auth/schema/login-req-schema'
 import { useAppSession } from '#/hooks/use-app-session'
 import type { LoginRes } from '#/features/auth/types/auth.types'
+import { redirect } from '@tanstack/react-router'
 
 function getAccessToken(response: LoginRes) {
-  return response.accessToken ?? response.token ?? null
+  return response.access_token ?? null
 }
 
 export const loginWithEmailPassword = createServerFn({ method: 'POST' })
@@ -15,25 +16,31 @@ export const loginWithEmailPassword = createServerFn({ method: 'POST' })
   .handler(async ({ data }) => {
     try {
       const response = await axiosInstance.post<LoginRes, LoginRes>(
-        '/api/auth/login',
+        '/api/v1/auth/login',
         data,
       )
+      console.log(response)
 
       const accessToken = getAccessToken(response)
       if (accessToken) {
         const session = await useAppSession()
         await session.update({
           accessToken,
-          refreshToken: response.refreshToken,
+          refreshToken: response.refresh_token,
         })
       }
+
     } catch (error) {
       if (axios.isAxiosError(error)) {
-        if (error.response?.status === 401) {
-          throw new Error('Email hoặc mật khẩu không đúng. Vui lòng kiểm tra lại.')
-        }
+        console.log(error)
+        throw new Error(
+          'Email hoặc mật khẩu không đúng. Vui lòng kiểm tra lại.',
+        )
       }
 
       throw error
     }
+
+    // chuyển trang /users
+    throw redirect({ to: '/users' })
   })

@@ -5,13 +5,15 @@ import { ResetPasswordForm } from '#/features/auth'
 
 type ResetPasswordSearch = {
   email: string
+  reset_token?: string
 }
 
 export const Route = createFileRoute('/(auth)/reset-password')({
   validateSearch: (search): ResetPasswordSearch => {
     const email = typeof search.email === 'string' ? search.email.trim() : ''
+    const reset_token = typeof search.reset_token === 'string' ? search.reset_token.trim() : undefined
 
-    return { email }
+    return { email, reset_token }
   },
   beforeLoad: ({ search }) => {
     if (!search.email) {
@@ -22,7 +24,7 @@ export const Route = createFileRoute('/(auth)/reset-password')({
 })
 
 function ResetPasswordPage() {
-  const { email } = Route.useSearch()
+  const { email, reset_token } = Route.useSearch()
 
   return (
     <main className="flex flex-1 items-center justify-center bg-[linear-gradient(180deg,#f8fafc_0%,#eef6ff_48%,#fff7ed_100%)] px-4 py-8 lg:py-0">
@@ -47,7 +49,7 @@ function ResetPasswordPage() {
         </div>
 
         <div className="w-full lg:col-span-5">
-          <ResetPasswordForm email={email} />
+          <ResetPasswordForm email={email} reset_token={reset_token} />
         </div>
       </div>
     </main>
