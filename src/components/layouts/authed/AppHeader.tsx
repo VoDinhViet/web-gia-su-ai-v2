@@ -1,9 +1,10 @@
 import { SidebarTrigger } from '#/components/ui/sidebar'
 import { Bell } from 'lucide-react'
-import UserNav from '#/components/layouts/authed/UserNav'
+import ProfileDropdown from '#/components/layouts/authed/DropdownProfile'
+import type { Profile } from '#/features/auth'
 
 interface AppHeaderProps {
-  profile: any | null
+  profile: Profile | null
 }
 
 export function AppHeader({ profile }: AppHeaderProps) {
@@ -25,7 +26,7 @@ export function AppHeader({ profile }: AppHeaderProps) {
 
           <div className="h-4 w-px bg-zinc-200 dark:bg-zinc-800" />
 
-          <UserNav profile={profile} />
+          <ProfileDropdown profile={profile} />
         </div>
       </div>
     </header>

@@ -13,7 +13,8 @@ import { userTableColumns } from './UserTableColumns'
 import type { UserRole, UserStatus } from '#/features/users/types/user.types'
 
 export function UsersPage() {
-  const { data: users } = useSuspenseQuery(usersQueryOptions())
+  const { data: usersResponse } = useSuspenseQuery(usersQueryOptions())
+  const users = usersResponse.data
 
   const [search, setSearch] = React.useState('')
   const [roleFilter, setRoleFilter] = React.useState<'all' | UserRole>('all')
@@ -71,7 +72,7 @@ export function UsersPage() {
 
       <p className="inline-flex items-center gap-2 text-sm text-muted-foreground">
         <ActivityIcon className="size-4" />
-        Dữ liệu hiện tại là mock data để dựng giao diện quản trị.
+        Dữ liệu hiện tại là mock data theo shape phân trang của hệ thống.
       </p>
     </div>
   )

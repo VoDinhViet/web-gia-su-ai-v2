@@ -2,6 +2,9 @@ export { loginWithEmailPassword } from '#/features/auth/api/login.server-fn'
 export { registerWithEmailPassword } from '#/features/auth/api/register.server-fn'
 export { sendOtp } from '#/features/auth/api/send-otp.server-fn'
 export { verifyOtp } from '#/features/auth/api/verify-otp.server-fn'
+export { getAuthSession } from '#/features/auth/api/get-auth-session.server-fn'
+export { getProfile } from '#/features/auth/api/get-profile.server-fn'
+export { logout } from '#/features/auth/api/logout.server-fn'
 
 export { LoginForm } from '#/features/auth/ui/login-form'
 export { RegisterForm } from '#/features/auth/ui/register-form'
@@ -24,6 +27,7 @@ export type {
 } from '#/features/auth/schema/send-otp-req-schema'
 export type {
   LoginRes as LoginResponse,
+  Profile,
   RegisterRes as RegisterResponse,
   SendOtpRes as SendOtpResponse,
   VerifyOtpRes as VerifyOtpResponse,

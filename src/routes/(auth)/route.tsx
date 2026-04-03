@@ -1,6 +1,15 @@
-import { createFileRoute, Link, Outlet } from '@tanstack/react-router'
+import { createFileRoute, Link, Outlet, redirect } from '@tanstack/react-router'
+
+import { getAuthSession } from '#/features/auth'
 
 export const Route = createFileRoute('/(auth)')({
+  beforeLoad: async () => {
+    const session = await getAuthSession()
+
+    if (session.isAuthenticated) {
+      throw redirect({ to: '/users' })
+    }
+  },
   component: AuthLayout,
 })
 

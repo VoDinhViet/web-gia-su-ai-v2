@@ -6,5 +6,10 @@
   "main": "@tanstack/react-start/server-entry",
   "observability": {
     "enabled": true
+  },
+  "vars": {
+    "NODE_ENV": "development",
+    "SESSION_SECRET": "your-session-secret-here",
+    "VITE_API_BASE_URL": "https://be.troly.hanei.edu.vn"
   }
 }

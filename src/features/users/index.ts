@@ -9,3 +9,4 @@ export { UsersPage } from '#/features/users/ui/UsersPage'
 export { UsersPageSkeleton } from '#/features/users/ui/UsersPageSkeleton'
 
 export type { User, UserRole, UserStatus } from '#/features/users/types/user.types'
+export type { PaginatedResponse, PaginationMeta } from '#/lib/api.types'
