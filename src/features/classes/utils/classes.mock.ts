@@ -1,0 +1,43 @@
+import type { TeachingClass } from '#/features/classes/types/class.types'
+
+export const teachingClassesMock: TeachingClass[] = [
+  {
+    id: 'CLS-MATH-12A1',
+    name: 'Toan tu duy 12A1',
+    subject: 'Toan hoc',
+    level: 'grade-12',
+    schedule: 'Thu 2, 18:30 - 20:00',
+    room: 'Phong Zoom 03',
+    studentCount: 24,
+    capacity: 30,
+    status: 'ongoing',
+    startDate: '08/04/2026',
+    cover_url: '/assets/images/classes/math-cover.png',
+  },
+  {
+    id: 'CLS-LIT-11B',
+    name: 'Luyen de Ngu van 11B',
+    subject: 'Ngu van',
+    level: 'grade-11',
+    schedule: 'Thu 4, 19:00 - 20:30',
+    room: 'Phong Zoom 07',
+    studentCount: 18,
+    capacity: 25,
+    status: 'open',
+    startDate: '10/04/2026',
+    cover_url: '/assets/images/classes/physics-cover.png',
+  },
+  {
+    id: 'CLS-ENG-10C',
+    name: 'Tieng Anh giao tiep 10C',
+    subject: 'Tieng Anh',
+    level: 'grade-10',
+    schedule: 'Thu 7, 09:00 - 10:30',
+    room: 'Phong Hybrid 02',
+    studentCount: 12,
+    capacity: 20,
+    status: 'draft',
+    startDate: '13/04/2026',
+    cover_url: '/assets/images/classes/chemistry-cover.png',
+  },
+]

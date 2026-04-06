@@ -19,6 +19,8 @@ import { Route as authResetPasswordRouteImport } from './routes/(auth)/reset-pas
 import { Route as authRegisterRouteImport } from './routes/(auth)/register'
 import { Route as authLoginRouteImport } from './routes/(auth)/login'
 import { Route as authForgotPasswordRouteImport } from './routes/(auth)/forgot-password'
+import { Route as authedClassesIndexRouteImport } from './routes/(authed)/classes/index'
+import { Route as authedClassesClassIdRouteImport } from './routes/(authed)/classes/$classId'
 
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
@@ -68,6 +70,16 @@ const authForgotPasswordRoute = authForgotPasswordRouteImport.update({
   path: '/forgot-password',
   getParentRoute: () => authRouteRoute,
 } as any)
+const authedClassesIndexRoute = authedClassesIndexRouteImport.update({
+  id: '/classes/',
+  path: '/classes/',
+  getParentRoute: () => authedRouteRoute,
+} as any)
+const authedClassesClassIdRoute = authedClassesClassIdRouteImport.update({
+  id: '/classes/$classId',
+  path: '/classes/$classId',
+  getParentRoute: () => authedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -78,6 +90,8 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof authResetPasswordRoute
   '/verify-otp': typeof authVerifyOtpRoute
   '/users': typeof authedUsersRoute
+  '/classes/$classId': typeof authedClassesClassIdRoute
+  '/classes/': typeof authedClassesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -88,6 +102,8 @@ export interface FileRoutesByTo {
   '/reset-password': typeof authResetPasswordRoute
   '/verify-otp': typeof authVerifyOtpRoute
   '/users': typeof authedUsersRoute
+  '/classes/$classId': typeof authedClassesClassIdRoute
+  '/classes': typeof authedClassesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -101,6 +117,8 @@ export interface FileRoutesById {
   '/(auth)/reset-password': typeof authResetPasswordRoute
   '/(auth)/verify-otp': typeof authVerifyOtpRoute
   '/(authed)/users': typeof authedUsersRoute
+  '/(authed)/classes/$classId': typeof authedClassesClassIdRoute
+  '/(authed)/classes/': typeof authedClassesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -113,6 +131,8 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/verify-otp'
     | '/users'
+    | '/classes/$classId'
+    | '/classes/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -123,6 +143,8 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/verify-otp'
     | '/users'
+    | '/classes/$classId'
+    | '/classes'
   id:
     | '__root__'
     | '/'
@@ -135,6 +157,8 @@ export interface FileRouteTypes {
     | '/(auth)/reset-password'
     | '/(auth)/verify-otp'
     | '/(authed)/users'
+    | '/(authed)/classes/$classId'
+    | '/(authed)/classes/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -216,6 +240,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof authForgotPasswordRouteImport
       parentRoute: typeof authRouteRoute
     }
+    '/(authed)/classes/': {
+      id: '/(authed)/classes/'
+      path: '/classes'
+      fullPath: '/classes/'
+      preLoaderRoute: typeof authedClassesIndexRouteImport
+      parentRoute: typeof authedRouteRoute
+    }
+    '/(authed)/classes/$classId': {
+      id: '/(authed)/classes/$classId'
+      path: '/classes/$classId'
+      fullPath: '/classes/$classId'
+      preLoaderRoute: typeof authedClassesClassIdRouteImport
+      parentRoute: typeof authedRouteRoute
+    }
   }
 }
 
@@ -241,10 +279,14 @@ const authRouteRouteWithChildren = authRouteRoute._addFileChildren(
 
 interface authedRouteRouteChildren {
   authedUsersRoute: typeof authedUsersRoute
+  authedClassesClassIdRoute: typeof authedClassesClassIdRoute
+  authedClassesIndexRoute: typeof authedClassesIndexRoute
 }
 
 const authedRouteRouteChildren: authedRouteRouteChildren = {
   authedUsersRoute: authedUsersRoute,
+  authedClassesClassIdRoute: authedClassesClassIdRoute,
+  authedClassesIndexRoute: authedClassesIndexRoute,
 }
 
 const authedRouteRouteWithChildren = authedRouteRoute._addFileChildren(

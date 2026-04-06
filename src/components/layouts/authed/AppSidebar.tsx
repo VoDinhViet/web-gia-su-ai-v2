@@ -10,8 +10,8 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from '#/components/ui/sidebar'
-import { NAV_ITEMS } from '#/components/layouts/authed/sidebar-nav.constants'
-import type { SidebarNavItem } from '#/components/layouts/authed/sidebar-nav.types'
+import { NAV_ITEMS } from '#/constants/app.constants'
+import type { SidebarNavItem } from '#/constants/app.types'
 
 function isItemActive(pathname: string, item: SidebarNavItem) {
   if (item.kind !== 'link') {
