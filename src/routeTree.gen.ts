@@ -14,6 +14,7 @@ import { Route as authedRouteRouteImport } from './routes/(authed)/route'
 import { Route as authRouteRouteImport } from './routes/(auth)/route'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as authedUsersRouteImport } from './routes/(authed)/users'
+import { Route as authedCoursesRouteImport } from './routes/(authed)/courses'
 import { Route as authVerifyOtpRouteImport } from './routes/(auth)/verify-otp'
 import { Route as authResetPasswordRouteImport } from './routes/(auth)/reset-password'
 import { Route as authRegisterRouteImport } from './routes/(auth)/register'
@@ -43,6 +44,11 @@ const IndexRoute = IndexRouteImport.update({
 const authedUsersRoute = authedUsersRouteImport.update({
   id: '/users',
   path: '/users',
+  getParentRoute: () => authedRouteRoute,
+} as any)
+const authedCoursesRoute = authedCoursesRouteImport.update({
+  id: '/courses',
+  path: '/courses',
   getParentRoute: () => authedRouteRoute,
 } as any)
 const authVerifyOtpRoute = authVerifyOtpRouteImport.update({
@@ -89,6 +95,7 @@ export interface FileRoutesByFullPath {
   '/register': typeof authRegisterRoute
   '/reset-password': typeof authResetPasswordRoute
   '/verify-otp': typeof authVerifyOtpRoute
+  '/courses': typeof authedCoursesRoute
   '/users': typeof authedUsersRoute
   '/classes/$classId': typeof authedClassesClassIdRoute
   '/classes/': typeof authedClassesIndexRoute
@@ -101,6 +108,7 @@ export interface FileRoutesByTo {
   '/register': typeof authRegisterRoute
   '/reset-password': typeof authResetPasswordRoute
   '/verify-otp': typeof authVerifyOtpRoute
+  '/courses': typeof authedCoursesRoute
   '/users': typeof authedUsersRoute
   '/classes/$classId': typeof authedClassesClassIdRoute
   '/classes': typeof authedClassesIndexRoute
@@ -116,6 +124,7 @@ export interface FileRoutesById {
   '/(auth)/register': typeof authRegisterRoute
   '/(auth)/reset-password': typeof authResetPasswordRoute
   '/(auth)/verify-otp': typeof authVerifyOtpRoute
+  '/(authed)/courses': typeof authedCoursesRoute
   '/(authed)/users': typeof authedUsersRoute
   '/(authed)/classes/$classId': typeof authedClassesClassIdRoute
   '/(authed)/classes/': typeof authedClassesIndexRoute
@@ -130,6 +139,7 @@ export interface FileRouteTypes {
     | '/register'
     | '/reset-password'
     | '/verify-otp'
+    | '/courses'
     | '/users'
     | '/classes/$classId'
     | '/classes/'
@@ -142,6 +152,7 @@ export interface FileRouteTypes {
     | '/register'
     | '/reset-password'
     | '/verify-otp'
+    | '/courses'
     | '/users'
     | '/classes/$classId'
     | '/classes'
@@ -156,6 +167,7 @@ export interface FileRouteTypes {
     | '/(auth)/register'
     | '/(auth)/reset-password'
     | '/(auth)/verify-otp'
+    | '/(authed)/courses'
     | '/(authed)/users'
     | '/(authed)/classes/$classId'
     | '/(authed)/classes/'
@@ -203,6 +215,13 @@ declare module '@tanstack/react-router' {
       path: '/users'
       fullPath: '/users'
       preLoaderRoute: typeof authedUsersRouteImport
+      parentRoute: typeof authedRouteRoute
+    }
+    '/(authed)/courses': {
+      id: '/(authed)/courses'
+      path: '/courses'
+      fullPath: '/courses'
+      preLoaderRoute: typeof authedCoursesRouteImport
       parentRoute: typeof authedRouteRoute
     }
     '/(auth)/verify-otp': {
@@ -278,12 +297,14 @@ const authRouteRouteWithChildren = authRouteRoute._addFileChildren(
 )
 
 interface authedRouteRouteChildren {
+  authedCoursesRoute: typeof authedCoursesRoute
   authedUsersRoute: typeof authedUsersRoute
   authedClassesClassIdRoute: typeof authedClassesClassIdRoute
   authedClassesIndexRoute: typeof authedClassesIndexRoute
 }
 
 const authedRouteRouteChildren: authedRouteRouteChildren = {
+  authedCoursesRoute: authedCoursesRoute,
   authedUsersRoute: authedUsersRoute,
   authedClassesClassIdRoute: authedClassesClassIdRoute,
   authedClassesIndexRoute: authedClassesIndexRoute,

@@ -1,5 +1,6 @@
 import {
   BookOpenIcon,
+  GraduationCapIcon,
   LayoutDashboardIcon,
   Settings2Icon,
   UserCogIcon,
@@ -19,6 +20,14 @@ export const NAV_ITEMS: SidebarNavItem[] = [
   },
   {
     kind: 'link',
+    id: 'courses',
+    title: 'Khóa học của tôi',
+    to: '/courses',
+    icon: GraduationCapIcon,
+    match: 'prefix',
+  },
+  {
+    kind: 'link',
     id: 'users',
     title: 'Người dùng',
     to: '/users',
@@ -28,7 +37,7 @@ export const NAV_ITEMS: SidebarNavItem[] = [
   {
     kind: 'link',
     id: 'classes',
-    title: 'Lop hoc',
+    title: 'Lớp học',
     to: '/classes',
     icon: BookOpenIcon,
     match: 'prefix',

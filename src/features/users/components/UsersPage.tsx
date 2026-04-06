@@ -41,14 +41,14 @@ export function UsersPage() {
   }, [search, roleFilter, statusFilter])
 
   return (
-    <div className="space-y-8 p-8 font-sans antialiased text-[#2b3437]">
+    <>
       <PageHeader
         title="Quản lý Người dùng"
         description="Kiểm soát truy cập và phân quyền thành viên hệ thống."
       >
         <Button size={'lg'}>
           <UserPlusIcon className="mr-2 h-4 w-4" />
-          Thêm người dùng mới
+          Thêm người dùng
         </Button>
       </PageHeader>
 
@@ -74,6 +74,6 @@ export function UsersPage() {
         <ActivityIcon className="size-4" />
         Dữ liệu hiện tại là mock data theo shape phân trang của hệ thống.
       </p>
-    </div>
+    </>
   )
 }

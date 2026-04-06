@@ -47,7 +47,7 @@ export default function ClassesPage() {
   const filteredClasses = filterClasses(teachingClassesMock, filters)
 
   return (
-    <div className="relative min-h-screen space-y-10 p-6 md:p-10">
+    <>
       <PageHeader
         title="Quản lý lớp học"
         description="Theo dõi danh sách lớp học đang phụ trách, sĩ số và lịch dạy chi tiết."
@@ -87,7 +87,6 @@ export default function ClassesPage() {
           )}
         </div>
       </div>
-
-    </div>
+    </>
   )
 }

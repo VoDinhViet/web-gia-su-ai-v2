@@ -27,7 +27,9 @@ function AuthedLayout() {
       <AppSidebar />
       <SidebarInset className="bg-[#f8f9fa]">
         <AppHeader profile={profile} />
-        <Outlet />
+        <main className="min-h-screen p-6 md:p-10">
+          <Outlet />
+        </main>
       </SidebarInset>
     </SidebarProvider>
   )
