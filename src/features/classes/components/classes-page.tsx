@@ -1,15 +1,32 @@
 import { useState } from 'react'
 
+import { Link } from '@tanstack/react-router'
+
 import { PageHeader } from '#/components/shared/PageHeader'
-import { teachingClassesMock } from '#/features/classes/utils/classes.mock'
-import type { TeachingClass } from '#/features/classes/types/class.types'
-import { ClassCard } from './class-card'
 import {
-  ClassesFilter,
-  type ClassesFilters,
-} from './classes-filter'
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from '#/components/ui/breadcrumb'
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '#/components/ui/card'
+import type { TeachingClass } from '#/features/classes/types/class.types'
+import { teachingClassesMock } from '#/features/classes/utils/classes.mock'
+
+import { ClassCard } from './class-card'
+import { ClassesFilter, type ClassesFilters } from './classes-filter'
+import { ClassesStatsCards } from './classes-stats-cards'
+import { ClassesEmptyState } from './classes-empty-state'
 import { CreateClassDialog } from './create-class-dialog'
-import { SummaryCards } from './summary-card'
 
 const DEFAULT_FILTERS: ClassesFilters = {
   search: '',
@@ -47,46 +64,57 @@ export default function ClassesPage() {
   const filteredClasses = filterClasses(teachingClassesMock, filters)
 
   return (
-    <>
-      <PageHeader
-        title="Quản lý lớp học"
-        description="Theo dõi danh sách lớp học đang phụ trách, sĩ số và lịch dạy chi tiết."
-      >
-        <CreateClassDialog />
+    <div className="space-y-6">
+      <PageHeader title="Quản lý lớp học">
+        <Breadcrumb className="hidden md:block">
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink asChild>
+                <Link to="/">Trang chủ</Link>
+              </BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage>Lớp học</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
       </PageHeader>
 
-      <SummaryCards
+      <ClassesStatsCards
         totalClasses={teachingClassesMock.length}
         totalStudents={totalCapacity.toString()}
         todayClasses={2}
       />
 
-      <div className="space-y-6">
-        <div>
-          <h2 className="text-2xl font-black tracking-tight text-foreground">
+      <Card>
+        <CardHeader>
+          <CardTitle className="font-bold capitalize">
             Danh sách lớp học
-          </h2>
-          <p className="mt-1 text-sm font-medium text-muted-foreground">
+          </CardTitle>
+          <CardDescription>
             Quản lý và theo dõi thông tin chi tiết các lớp phụ trách.
-          </p>
-        </div>
+          </CardDescription>
+          <CardAction>
+            <CreateClassDialog />
+          </CardAction>
+        </CardHeader>
+        <CardContent>
+          <div className="mb-6">
+            <ClassesFilter filters={filters} onFiltersChange={setFilters} />
+          </div>
 
-        <ClassesFilter filters={filters} onFiltersChange={setFilters} />
-
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {filteredClasses.length > 0 ? (
-            filteredClasses.map((item) => (
-              <ClassCard key={item.id} item={item} />
-            ))
-          ) : (
-            <div className="col-span-full py-16 text-center">
-              <p className="text-sm font-medium text-muted-foreground">
-                Không tìm thấy lớp học phù hợp.
-              </p>
-            </div>
-          )}
-        </div>
-      </div>
-    </>
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {filteredClasses.length > 0 ? (
+              filteredClasses.map((item) => (
+                <ClassCard key={item.id} item={item} />
+              ))
+            ) : (
+              <ClassesEmptyState />
+            )}
+          </div>
+        </CardContent>
+      </Card>
+    </div>
   )
 }

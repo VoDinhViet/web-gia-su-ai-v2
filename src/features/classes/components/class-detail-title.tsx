@@ -22,13 +22,13 @@ export function ClassDetailTitle({
     <section className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
       <div className="space-y-2">
         <div className="flex items-center gap-3">
-          <h1 className="text-4xl font-extrabold tracking-tight text-foreground">
+          <h1 className="text-3xl font-black tracking-tight text-foreground">
             {title}
           </h1>
-          <Badge className="bg-orange-900/90 h-6 text-white">
-            <span className="size-1.5 animate-pulse rounded-full bg-white"></span>
+          <div className="flex items-center gap-1.5 rounded-full bg-emerald-100/80 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-700">
+            <div className="size-1.5 animate-pulse rounded-full bg-emerald-500" />
             {status}
-          </Badge>
+          </div>
         </div>
         <div className="flex flex-wrap items-center gap-4 text-sm font-medium text-muted-foreground">
           <span className="flex items-center gap-1.5">

@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router'
-import { ArrowRightIcon, PencilIcon } from 'lucide-react'
+import { MdOutlineArrowForward, MdOutlineEdit } from 'react-icons/md'
 
 import { Badge } from '#/components/ui/badge'
 import { Button } from '#/components/ui/button'
@@ -64,13 +64,13 @@ export function ClassCard({ item }: ClassCardProps) {
       {/* Action */}
       <CardFooter className="px-5 pb-5 mt-auto flex gap-3">
         <Button variant="outline" className="flex-1">
-          <PencilIcon className="size-4 mr-2" />
+          <MdOutlineEdit className="size-4 mr-2" />
           Chỉnh sửa
         </Button>
         <Button className="flex-1" asChild>
           <Link to="/classes/$classId" params={{ classId: item.id }}>
             Chi tiết
-            <ArrowRightIcon className="size-4 ml-2" />
+            <MdOutlineArrowForward className="size-4 ml-2" />
           </Link>
         </Button>
       </CardFooter>

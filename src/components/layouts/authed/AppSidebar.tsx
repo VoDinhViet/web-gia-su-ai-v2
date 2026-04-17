@@ -14,7 +14,7 @@ import { NAV_ITEMS } from '#/constants/app.constants'
 import type { SidebarNavItem } from '#/constants/app.types'
 
 function isItemActive(pathname: string, item: SidebarNavItem) {
-  if (item.kind !== 'link') {
+  if (!item.to) {
     return false
   }
 
@@ -35,28 +35,24 @@ function NavItem({
   const Icon = item.icon
   const isActive = isItemActive(pathname, item)
 
-  if (item.kind === 'link') {
-    return (
-      <SidebarMenuItem key={item.id}>
-        <SidebarMenuButton
-          asChild
-          isActive={isActive}
-          className="h-12  text-sm data-[active=true]:bg-primary data-[active=true]:text-background font-medium group-data-[collapsible=icon]:p-2! [&>svg]:size-4! px-4 capitalize"
-        >
-          <Link to={item.to}>
+  return (
+    <SidebarMenuItem key={item.id}>
+      <SidebarMenuButton
+        asChild={!!item.to}
+        isActive={isActive}
+        className="h-12 text-sm data-[active=true]:bg-primary data-[active=true]:text-background font-medium group-data-[collapsible=icon]:p-2! [&>svg]:size-4! px-4 capitalize"
+      >
+        {item.to ? (
+          <Link to={item.to!}>
             <Icon />
             <span>{item.title}</span>
           </Link>
-        </SidebarMenuButton>
-      </SidebarMenuItem>
-    )
-  }
-
-  return (
-    <SidebarMenuItem key={item.id}>
-      <SidebarMenuButton className="h-12  text-sm data-[active=true]:bg-primary data-[active=true]:text-background font-medium group-data-[collapsible=icon]:p-2! [&>svg]:size-4! px-4 capitalize">
-        <Icon />
-        <span>{item.title}</span>
+        ) : (
+          <button type="button">
+            <Icon />
+            <span>{item.title}</span>
+          </button>
+        )}
       </SidebarMenuButton>
     </SidebarMenuItem>
   )
@@ -68,7 +64,7 @@ export function AppSidebar() {
   })
 
   return (
-    <Sidebar className="border-none">
+    <Sidebar>
       <SidebarHeader className="p-6 pb-2">
         <Link
           to="/"

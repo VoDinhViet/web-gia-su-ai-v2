@@ -1,8 +1,15 @@
-import { ActivityIcon, SearchIcon } from 'lucide-react'
+import { MdOutlineTimeline, MdOutlineSearch } from 'react-icons/md'
 import { Button } from '#/components/ui/button'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '#/components/ui/select'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '#/components/ui/select'
 
 import type { UserRole, UserStatus } from '#/features/users/types/user.types'
+import { Input } from '#/components/ui/input'
 
 interface UserFiltersProps {
   search: string
@@ -24,17 +31,20 @@ export function UserFilters({
   return (
     <div className="flex flex-wrap items-center gap-3">
       <div className="relative flex-1 min-w-[240px]">
-        <SearchIcon className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-        <input
+        <MdOutlineSearch className="absolute left-3 top-1/2 size-5 -translate-y-1/2 text-muted-foreground" />
+        <Input
           type="text"
-          className="h-10 w-full rounded-lg border border-slate-200 bg-white pl-9 pr-4 text-sm outline-none transition-all focus:border-primary focus:ring-4 focus:ring-primary/10 placeholder:text-muted-foreground"
+          className="pl-10"
           placeholder="Tìm theo tên hoặc email..."
           value={search}
           onChange={(e) => onSearchChange(e.target.value)}
         />
       </div>
 
-      <Select value={roleFilter} onValueChange={(v) => onRoleFilterChange(v as any)}>
+      <Select
+        value={roleFilter}
+        onValueChange={(v) => onRoleFilterChange(v as any)}
+      >
         <SelectTrigger className="w-[160px]">
           <SelectValue placeholder="Vai trò" />
         </SelectTrigger>
@@ -46,7 +56,10 @@ export function UserFilters({
         </SelectContent>
       </Select>
 
-      <Select value={statusFilter} onValueChange={(v) => onStatusFilterChange(v as any)}>
+      <Select
+        value={statusFilter}
+        onValueChange={(v) => onStatusFilterChange(v as any)}
+      >
         <SelectTrigger className="w-[160px]">
           <SelectValue placeholder="Trạng thái" />
         </SelectTrigger>
@@ -60,9 +73,9 @@ export function UserFilters({
       <Button
         variant="outline"
         size="icon"
-        className="h-10 w-10 rounded-lg border-slate-200 text-muted-foreground hover:bg-slate-50 hover:text-foreground"
+        className="h-10 w-10 rounded-lg border-border text-muted-foreground hover:bg-muted/50 hover:text-foreground"
       >
-        <ActivityIcon className="size-4" />
+        <MdOutlineTimeline className="size-4" />
       </Button>
     </div>
   )

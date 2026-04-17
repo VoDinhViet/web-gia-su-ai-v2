@@ -1,10 +1,26 @@
 import * as React from 'react'
 import { useSuspenseQuery } from '@tanstack/react-query'
-import { UserPlusIcon, ActivityIcon } from 'lucide-react'
+import { MdOutlineGroupAdd, MdOutlineTimeline } from 'react-icons/md'
 
 import { PageHeader } from '#/components/shared/PageHeader'
 import { Button } from '#/components/ui/button'
-import { Card, CardContent, CardHeader } from '#/components/ui/card'
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '#/components/ui/card'
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from '#/components/ui/breadcrumb'
+import { Link } from '@tanstack/react-router'
 import { usersQueryOptions } from '#/features/users/server-fns/users-query-options'
 import { UserFilters } from './UserFilters'
 import { UserTable } from './UserTable'
@@ -41,29 +57,47 @@ export function UsersPage() {
   }, [search, roleFilter, statusFilter])
 
   return (
-    <>
-      <PageHeader
-        title="Quản lý Người dùng"
-        description="Kiểm soát truy cập và phân quyền thành viên hệ thống."
-      >
-        <Button size={'lg'}>
-          <UserPlusIcon className="mr-2 h-4 w-4" />
-          Thêm người dùng
-        </Button>
+    <div className='space-y-6'>
+      <PageHeader title="Quản lý Người dùng">
+        <Breadcrumb className="hidden md:block">
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink asChild>
+                <Link to="/">Trang chủ</Link>
+              </BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbSeparator />
+            <BreadcrumbItem>
+              <BreadcrumbPage>Người dùng</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
       </PageHeader>
 
-      <Card className="overflow-hidden  shadow-xl shadow-slate-200/50">
-        <CardHeader className=" p-4">
-          <UserFilters
-            search={search}
-            onSearchChange={setSearch}
-            roleFilter={roleFilter}
-            onRoleFilterChange={setRoleFilter}
-            statusFilter={statusFilter}
-            onStatusFilterChange={setStatusFilter}
-          />
+      <Card >
+        <CardHeader>
+          <CardTitle className='font-bold capitalize'>Danh sách thành viên</CardTitle>
+          <CardDescription>
+            Quản lý và theo dõi danh sách toàn bộ người dùng trong hệ thống.
+          </CardDescription>
+          <CardAction>
+            <Button size={'lg'}>
+              <MdOutlineGroupAdd className="mr-2 h-4 w-4" />
+              Thêm người dùng
+            </Button>
+          </CardAction>
         </CardHeader>
-        <CardContent className="p-0">
+        <CardContent>
+          <div className="mb-4">
+            <UserFilters
+              search={search}
+              onSearchChange={setSearch}
+              roleFilter={roleFilter}
+              onRoleFilterChange={setRoleFilter}
+              statusFilter={statusFilter}
+              onStatusFilterChange={setStatusFilter}
+            />
+          </div>
           <UserTable data={filteredData} columns={userTableColumns} />
         </CardContent>
       </Card>
@@ -71,9 +105,9 @@ export function UsersPage() {
       <UserStatsCards />
 
       <p className="inline-flex items-center gap-2 text-sm text-muted-foreground">
-        <ActivityIcon className="size-4" />
+        <MdOutlineTimeline className="size-4" />
         Dữ liệu hiện tại là mock data theo shape phân trang của hệ thống.
       </p>
-    </>
+    </div>
   )
 }

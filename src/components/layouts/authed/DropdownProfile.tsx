@@ -2,12 +2,9 @@ import type { ReactNode } from 'react'
 import { useServerFn } from '@tanstack/react-start'
 import {
   CirclePlusIcon,
-  CreditCardIcon,
+  CircleUser,
   LogOutIcon,
   SettingsIcon,
-  SquarePenIcon,
-  UserIcon,
-  UsersIcon,
 } from 'lucide-react'
 
 import { Avatar, AvatarFallback, AvatarImage } from '#/components/ui/avatar'
@@ -67,52 +64,63 @@ const ProfileDropdown = ({
     <DropdownMenu defaultOpen={defaultOpen}>
       <DropdownMenuTrigger asChild>
         {trigger ?? (
-          <Avatar className="size-10 cursor-pointer">
-            <AvatarImage src={avatarUrl} alt={name} />
-            <AvatarFallback>{initials}</AvatarFallback>
+          <Avatar className="size-10 cursor-pointer transition-all hover:opacity-80 active:scale-95 shadow-sm border border-border/50">
+            <AvatarImage src={avatarUrl} alt={name} className="object-cover" />
+            <AvatarFallback className="bg-primary/5 text-primary text-xs font-semibold">
+              {initials}
+            </AvatarFallback>
           </Avatar>
         )}
       </DropdownMenuTrigger>
-      <DropdownMenuContent className="w-70" align={align || 'end'}>
-        <DropdownMenuLabel className="flex items-center gap-4 px-4 py-2.5 font-normal">
-          <div className="relative">
-            <Avatar className="size-10">
-              <AvatarImage src={avatarUrl} alt={name} />
-              <AvatarFallback>{initials}</AvatarFallback>
-            </Avatar>
-            <span className="ring-card absolute right-0 bottom-0 block size-2 rounded-full bg-green-600 ring-2" />
-          </div>
-          <div className="flex flex-1 flex-col items-start">
-            <span className="text-foreground text-base font-semibold">
-              {name}
-            </span>
-            <span className="text-muted-foreground">{email}</span>
-          </div>
+      <DropdownMenuContent
+        className="w-72 mt-2 p-1 bg-background border border-border/40 shadow-xl rounded-2xl overflow-hidden"
+        align={align || 'end'}
+      >
+        <DropdownMenuLabel className="px-4 py-4 mb-1 flex flex-col gap-0.5">
+          <span className="text-foreground text-[15px] font-bold leading-tight">
+            {name}
+          </span>
+          <span className="text-muted-foreground text-[13px] font-normal font-sans">
+            {email}
+          </span>
         </DropdownMenuLabel>
 
-        <DropdownMenuSeparator />
-
-        <DropdownMenuGroup>
-          <DropdownMenuItem>
-            <UserIcon />
-            <span>My account</span>
+        <DropdownMenuGroup className="px-2 pb-2">
+          <DropdownMenuItem className="flex items-center gap-3.5 px-3 py-3 rounded-xl cursor-pointer group">
+            <div className="text-muted-foreground group-focus:text-foreground">
+              <CircleUser size={20} strokeWidth={1.5} />
+            </div>
+            <span className="font-bold text-[14.5px] text-foreground">Chỉnh sửa hồ sơ</span>
           </DropdownMenuItem>
-          <DropdownMenuItem>
-            <SettingsIcon />
-            <span>Settings</span>
+          <DropdownMenuItem className="flex items-center gap-3.5 px-3 py-3 rounded-xl cursor-pointer group">
+            <div className="text-muted-foreground group-focus:text-foreground">
+              <SettingsIcon size={20} strokeWidth={1.5} />
+            </div>
+            <span className="font-bold text-[14.5px] text-foreground">Cài đặt tài khoản</span>
           </DropdownMenuItem>
-          <DropdownMenuItem>
-            <CreditCardIcon />
-            <span>Billing</span>
+          <DropdownMenuItem className="flex items-center gap-3.5 px-3 py-3 rounded-xl cursor-pointer group">
+            <div className="text-muted-foreground group-focus:text-foreground">
+              <CirclePlusIcon size={20} strokeWidth={1.5} />
+            </div>
+            <span className="font-bold text-[14.5px] text-foreground">Trung tâm hỗ trợ</span>
           </DropdownMenuItem>
         </DropdownMenuGroup>
 
-        <DropdownMenuSeparator />
+        <DropdownMenuSeparator className="bg-border/40 mx-3" />
 
-        <DropdownMenuItem onSelect={handleLogout}>
-          <LogOutIcon />
-          <span>Logout</span>
-        </DropdownMenuItem>
+        <div className="px-2 py-2">
+          <DropdownMenuItem
+            onSelect={handleLogout}
+            className="flex items-center gap-3.5 px-3 py-3 rounded-xl cursor-pointer group"
+          >
+            <div className="text-muted-foreground group-focus:text-destructive">
+              <LogOutIcon size={20} strokeWidth={1.5} />
+            </div>
+            <span className="font-bold text-[14.5px] text-foreground group-focus:text-destructive">
+              Đăng xuất
+            </span>
+          </DropdownMenuItem>
+        </div>
       </DropdownMenuContent>
     </DropdownMenu>
   )

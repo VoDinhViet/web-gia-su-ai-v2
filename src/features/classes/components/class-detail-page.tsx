@@ -1,4 +1,4 @@
-import { IconArrowRight, IconEdit } from '@tabler/icons-react'
+import { IconEdit } from '@tabler/icons-react'
 
 import { Button } from '#/components/ui/button'
 
@@ -9,30 +9,34 @@ import { ClassStudents } from './class-students'
 
 export default function ClassDetailPage() {
   return (
-    <>
-      {/* Class Header */}
+    <div className="space-y-6">
+
+      {/* Class Overview Header */}
       <ClassDetailTitle
         title="Lý Thuyết Nâng Cao A"
         status="Đang hoạt động"
         level="Khối 12"
         leadTeacher="Elena Rodriguez"
       >
-        <Button className="h-11 rounded-xl px-6 font-semibold">
+        <Button size="lg">
           <IconEdit className="mr-2 size-4" />
           Chỉnh sửa lớp
         </Button>
       </ClassDetailTitle>
 
       {/* Stats Overview */}
-      <ClassDetailStats enrollment={{ current: 24, total: 25 }} attendance={94} progress={65} />
+      <ClassDetailStats
+        enrollment={{ current: 24, total: 25 }}
+        attendance={94}
+        progress={65}
+      />
 
       {/* Courses Section */}
       <ClassCourses courses={courses} />
 
       {/* Student Roster Section */}
       <ClassStudents students={students} totalStudents={24} />
-
-    </>
+    </div>
   )
 }
 

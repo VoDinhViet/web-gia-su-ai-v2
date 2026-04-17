@@ -34,13 +34,13 @@ export function UserTable<TData>({ data, columns }: UserTableProps<TData>) {
     <>
       <div className="overflow-x-auto">
         <Table>
-          <TableHeader className="bg-slate-50/50">
+          <TableHeader className="bg-muted/50">
             {table.getHeaderGroups().map((headerGroup) => (
-              <TableRow key={headerGroup.id} className="border-b border-[#eaeff1] hover:bg-transparent">
+              <TableRow key={headerGroup.id} className="border-b border-border hover:bg-transparent">
                 {headerGroup.headers.map((header) => (
                   <TableHead
                     key={header.id}
-                    className="h-auto p-5 text-xs font-bold uppercase tracking-wider text-[#586064]"
+                    className="h-auto p-5 text-xs font-bold uppercase tracking-wider text-muted-foreground"
                   >
                     {header.isPlaceholder
                       ? null
@@ -50,11 +50,11 @@ export function UserTable<TData>({ data, columns }: UserTableProps<TData>) {
               </TableRow>
             ))}
           </TableHeader>
-          <TableBody className="divide-y divide-[#eaeff1]">
+          <TableBody className="divide-y divide-border">
             {table.getRowModel().rows.map((row) => (
               <TableRow
                 key={row.id}
-                className="group transition-colors border-none hover:bg-slate-50/50"
+                className="group transition-colors border-none hover:bg-muted/50"
               >
                 {row.getVisibleCells().map((cell) => (
                   <TableCell key={cell.id} className="p-5">

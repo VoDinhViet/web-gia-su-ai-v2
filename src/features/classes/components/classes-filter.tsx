@@ -1,4 +1,4 @@
-import { ListFilterIcon, SearchIcon, XIcon } from 'lucide-react'
+import { MdOutlineFilterList, MdOutlineSearch, MdOutlineClose } from 'react-icons/md'
 
 import { Button } from '#/components/ui/button'
 import { Input } from '#/components/ui/input'
@@ -67,7 +67,7 @@ export function ClassesFilter({
   return (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
       <div className="relative flex-1 bg-background">
-        <SearchIcon className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+        <MdOutlineSearch className="absolute left-3 top-1/2 size-5 -translate-y-1/2 text-muted-foreground" />
         <Input
           id="classes-search"
           placeholder="Tìm kiếm lớp học..."
@@ -81,7 +81,7 @@ export function ClassesFilter({
 
       <div className="flex items-center gap-3">
         <div className="flex items-center gap-1.5 text-muted-foreground">
-          <ListFilterIcon className="size-4" />
+          <MdOutlineFilterList className="size-4" />
           <span className="hidden text-xs font-semibold uppercase tracking-wider sm:inline">
             Lọc
           </span>
@@ -166,7 +166,7 @@ export function ClassesFilter({
             onClick={handleReset}
             className="gap-1.5"
           >
-            <XIcon className="size-3.5" />
+            <MdOutlineClose className="size-3.5" />
             Xoá lọc
           </Button>
         )}

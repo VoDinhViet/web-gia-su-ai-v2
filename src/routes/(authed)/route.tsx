@@ -1,6 +1,4 @@
-import * as React from 'react'
 import { Outlet, createFileRoute } from '@tanstack/react-router'
-
 import { SidebarInset, SidebarProvider } from '#/components/ui/sidebar'
 import { AppHeader } from '#/components/layouts/authed/AppHeader'
 import { AppSidebar } from '#/components/layouts/authed/AppSidebar'
@@ -25,9 +23,9 @@ function AuthedLayout() {
       }
     >
       <AppSidebar />
-      <SidebarInset className="bg-[#f8f9fa]">
-        <AppHeader profile={profile} />
-        <main className="min-h-screen p-6 md:p-10">
+      <SidebarInset className="bg-background-alt">
+        <AppHeader profile={profile ?? undefined} />
+        <main className="min-h-screen p-4 md:p-6 lg:p-10">
           <Outlet />
         </main>
       </SidebarInset>

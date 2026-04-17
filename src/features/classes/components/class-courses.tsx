@@ -1,11 +1,11 @@
 import { IconArrowRight } from '@tabler/icons-react'
 import { MdOutlineAssignmentInd, MdOutlineSchedule } from 'react-icons/md'
+import { cn } from '#/lib/utils'
 
 import { Badge } from '#/components/ui/badge'
 import { Button } from '#/components/ui/button'
 import {
   Card,
-  CardAction,
   CardContent,
   CardHeader,
   CardTitle,
@@ -28,12 +28,12 @@ export function ClassCourses({ courses }: ClassCoursesProps) {
   return (
     <section className="space-y-6">
       <div className="flex items-center justify-between">
-        <h2 className="text-3xl font-bold tracking-tight text-[#1E293B]">
+        <h2 className="text-2xl font-black tracking-tight text-foreground">
           Chương trình học
         </h2>
         <Button
           variant="link"
-          className="h-auto p-0 font-semibold text-[#0047AB]"
+          className="h-auto p-0 font-semibold text-primary"
         >
           Quản lý học phần <IconArrowRight className="ml-1 size-4" />
         </Button>
@@ -51,52 +51,47 @@ function ClassCourseCard({ course }: { course: Course }) {
   const isRequired = course.type === 'BẮT BUỘC'
 
   return (
-    <Card className="relative ring-0 shadow-sm">
-      <div
-        className={`absolute top-0 left-0 h-1.5 w-24 ${
-          isRequired ? 'bg-[#0047AB]' : 'bg-amber-500'
-        }`}
-      />
-      <CardHeader>
-        <CardTitle className="text-xl font-bold tracking-tight text-[#1E293B]">
-          {course.title}
-        </CardTitle>
-        <CardAction>
-          <Badge
-            className={`rounded px-2 py-0.5 text-[10px] font-bold shadow-none ${
+    <Card className="group transition-shadow hover:shadow-md">
+      <CardHeader className="space-y-4">
+        <div className="flex items-start justify-between">
+          <CardTitle className="text-lg font-bold leading-none tracking-tight">
+            {course.title}
+          </CardTitle>
+          <div
+            className={cn(
+              'flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider',
               isRequired
-                ? 'bg-[#F8FAFC] text-[#64748B] hover:bg-[#F1F5F9]'
-                : 'bg-[#FEF3C7] text-[#D97706] hover:bg-[#FEF3C7]/80'
-            }`}
+                ? 'bg-primary/10 text-primary'
+                : 'bg-amber-100/80 text-amber-700',
+            )}
           >
+            <div
+              className={cn(
+                'size-1.5 rounded-full',
+                isRequired ? 'bg-primary' : 'bg-amber-500',
+              )}
+            />
             {course.type}
-          </Badge>
-        </CardAction>
-      </CardHeader>
-      <CardContent>
-        <div className="mb-8 space-y-4">
-          <div className="flex items-center gap-3 text-[#64748B]">
-            <div className="rounded-lg bg-slate-100 p-1.5">
-              <MdOutlineAssignmentInd className="size-4" />
-            </div>
-            <span className="text-sm font-medium">{course.teacher}</span>
-          </div>
-          <div className="flex items-center gap-3 text-[#64748B]">
-            <div className="rounded-lg bg-slate-100 p-1.5">
-              <MdOutlineSchedule className="size-4" />
-            </div>
-            <span className="text-sm font-medium">
-              {course.credits} Tín chỉ
-            </span>
           </div>
         </div>
-
-        {/* Overlapping Avatars Placeholder */}
-        <div className="flex -space-x-3">
-          <div className="size-10 rounded-2xl border-2 border-background bg-[#E2E8F0]" />
-          <div className="size-10 rounded-2xl border-2 border-background bg-[#CBD5E1]" />
-          <div className="flex size-10 items-center justify-center rounded-2xl border-2 border-background bg-[#94A3B8] text-[12px] font-bold text-white">
-            +{course.studentCount - 2}
+        <div className="flex items-center gap-2 text-sm text-muted-foreground">
+          <MdOutlineAssignmentInd className="size-4 shrink-0" />
+          <span className="truncate">{course.teacher}</span>
+        </div>
+      </CardHeader>
+      <CardContent>
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2 text-sm text-muted-foreground">
+            <MdOutlineSchedule className="size-4 shrink-0" />
+            <span>{course.credits} Tín chỉ</span>
+          </div>
+          <div className="flex -space-x-1.5">
+            {[1, 2, 3].map((i) => (
+              <div
+                key={i}
+                className="size-7 rounded-full border-2 border-background bg-muted"
+              />
+            ))}
           </div>
         </div>
       </CardContent>

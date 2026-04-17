@@ -1,5 +1,5 @@
 import { createColumnHelper } from '@tanstack/react-table'
-import { MoreVerticalIcon, Edit2Icon, LockIcon } from 'lucide-react'
+import { MdOutlineMoreVert, MdOutlineEdit, MdOutlineLock } from 'react-icons/md'
 import { Button } from '#/components/ui/button'
 import { Avatar, AvatarFallback } from '#/components/ui/avatar'
 
@@ -19,16 +19,16 @@ const statusLabel: Record<UserStatus, string> = {
 }
 
 const statusClassName: Record<UserStatus, string> = {
-  active: 'bg-emerald-50 text-emerald-700 border-emerald-100',
-  pending: 'bg-amber-50 text-amber-700 border-amber-100',
-  suspended: 'bg-rose-50 text-rose-700 border-rose-100',
+  active: 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20',
+  pending: 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20',
+  suspended: 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20',
 }
 
 const badgeColor: Record<UserRole, string> = {
-  admin: 'bg-violet-100 text-violet-700',
-  teacher: 'bg-blue-100 text-blue-700',
-  student: 'bg-orange-100 text-orange-700',
-  parent: 'bg-slate-100 text-slate-700',
+  admin: 'bg-violet-500/10 text-violet-600 dark:text-violet-400',
+  teacher: 'bg-blue-500/10 text-blue-600 dark:text-blue-400',
+  student: 'bg-orange-500/10 text-orange-600 dark:text-orange-400',
+  parent: 'bg-slate-500/10 text-slate-600 dark:text-slate-400',
 }
 
 const columnHelper = createColumnHelper<User>()
@@ -38,14 +38,14 @@ export const userTableColumns = [
     header: 'Họ và tên',
     cell: (info) => (
       <div className="flex items-center gap-3">
-        <Avatar className="size-10 ring-2 ring-white shadow-sm transition-transform group-hover:scale-105">
-          <AvatarFallback className="bg-slate-100 font-bold text-primary">
+        <Avatar className="size-10 ring-2 ring-background transition-transform group-hover:scale-105">
+          <AvatarFallback className="bg-muted font-bold text-primary">
             {info.getValue().charAt(0)}
           </AvatarFallback>
         </Avatar>
         <div>
           <p className="font-bold ">{info.getValue()}</p>
-          <p className="text-[10px] uppercase tracking-wide text-[#586064]">
+          <p className="text-[10px] uppercase tracking-wide text-muted-foreground">
             ID: {info.row.original.id}
           </p>
         </div>
@@ -55,7 +55,7 @@ export const userTableColumns = [
   columnHelper.accessor('email', {
     header: 'Email',
     cell: (info) => (
-      <span className="text-sm font-medium text-[#586064]">
+      <span className="text-sm font-medium text-muted-foreground">
         {info.getValue()}
       </span>
     ),
@@ -73,7 +73,7 @@ export const userTableColumns = [
   columnHelper.accessor('joinedAt', {
     header: 'Ngày tham gia',
     cell: (info) => (
-      <div className="text-center text-sm text-[#586064]">
+      <div className="text-center text-sm text-muted-foreground">
         {info.getValue()}
       </div>
     ),
@@ -102,23 +102,23 @@ export const userTableColumns = [
         <Button
           variant="ghost"
           size="icon"
-          className="h-9 w-9 text-[#586064] hover:bg-blue-50 hover:text-[#005bc0]"
+          className="h-9 w-9 text-muted-foreground hover:bg-primary/10 hover:text-primary"
         >
-          <Edit2Icon className="size-4" />
+          <MdOutlineEdit className="size-4" />
         </Button>
         <Button
           variant="ghost"
           size="icon"
-          className="h-9 w-9 text-[#586064] hover:bg-rose-50 hover:text-rose-600"
+          className="h-9 w-9 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
         >
-          <LockIcon className="size-4" />
+          <MdOutlineLock className="size-4" />
         </Button>
         <Button
           variant="ghost"
           size="icon"
-          className="h-9 w-9 text-[#586064] hover:bg-slate-100"
+          className="h-9 w-9 text-muted-foreground hover:bg-muted"
         >
-          <MoreVerticalIcon className="size-4" />
+          <MdOutlineMoreVert className="size-4" />
         </Button>
       </div>
     ),

@@ -4,21 +4,11 @@ import type { FileRoutesByTo } from '#/routeTree.gen'
 export type AppRoutePath = keyof FileRoutesByTo
 export type RouteMatchMode = 'exact' | 'prefix'
 
-export type LinkNavItem = Readonly<{
-  kind: 'link'
+export type SidebarNavItem = Readonly<{
   id: string
   title: string
-  to: AppRoutePath
+  to?: AppRoutePath
   icon: LucideIcon
   match?: RouteMatchMode
 }>
-
-export type ActionNavItem = Readonly<{
-  kind: 'action'
-  id: string
-  title: string
-  icon: LucideIcon
-}>
-
-export type SidebarNavItem = LinkNavItem | ActionNavItem
 
