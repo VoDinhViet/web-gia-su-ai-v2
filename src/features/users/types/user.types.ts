@@ -1,11 +1,32 @@
+import type { PaginatedResponse } from '#/lib/api.types'
+
 export type UserRole = 'student' | 'teacher' | 'parent' | 'admin'
 export type UserStatus = 'active' | 'pending' | 'suspended'
 
 export type User = {
-  id: string
-  fullName: string
+  user_id: string
+  full_name: string
   email: string
+  username: string
   role: UserRole
   status: UserStatus
-  joinedAt: string
+  created_at: string
+}
+
+export type UsersPaginatedResponse = PaginatedResponse<User, 'users'>
+
+export type UserGrowth = {
+  date: string
+  count: number
+}
+
+export type UserStats = {
+  total_users: number
+  total_students: number
+  total_teachers: number
+  active_users: number
+  locked_users: number
+  new_registrations: number
+  total_active_courses: number
+  user_growth: UserGrowth[]
 }

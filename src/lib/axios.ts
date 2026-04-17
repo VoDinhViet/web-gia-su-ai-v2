@@ -1,5 +1,5 @@
 import axios from 'axios'
-import type { AxiosError, AxiosInstance, AxiosResponse } from 'axios'
+import type { AxiosInstance } from 'axios'
 
 function getDefaultApiBaseUrl() {
   const fromEnv = import.meta.env.VITE_API_BASE_URL
@@ -13,15 +13,5 @@ export const axiosInstance: AxiosInstance = axios.create({
     'Content-Type': 'application/json',
   },
 })
-
-// Add some handy response interceptors (optional, but standard for axios)
-axiosInstance.interceptors.response.use(
-  (response: AxiosResponse) => {
-    return response.data // By default, unwrap the response data
-  },
-  (error: AxiosError) => {
-    return Promise.reject(error)
-  },
-)
 
 export default axiosInstance

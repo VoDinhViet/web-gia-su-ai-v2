@@ -10,7 +10,7 @@ export function PageHeader({ title, description, children, className, ...props }
   return (
     <div className={`flex flex-col md:flex-row md:items-center justify-between gap-4 ${className}`} {...props}>
       <div className="flex-1 min-w-0">
-        <h1 className="text-lg font-bold tracking-tight text-foreground truncate">
+        <h1 className="text-lg capitalize font-bold tracking-tight text-foreground truncate">
           {title}
         </h1>
         {description && (

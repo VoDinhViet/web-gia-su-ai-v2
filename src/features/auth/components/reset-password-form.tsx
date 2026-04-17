@@ -6,6 +6,7 @@ import { KeyRoundIcon, LoaderCircleIcon } from 'lucide-react'
 import { toast } from 'sonner'
 
 import { resetPassword } from '#/features/auth/server-fns/reset-password.server-fn'
+import { resetPasswordReqSchema } from '#/features/auth/schemas/reset-password-req-schema'
 import { Button } from '#/components/ui/button'
 import {
   Field,
@@ -29,8 +30,7 @@ export function ResetPasswordForm({
   const resetPasswordMutation = useMutation({
     mutationFn: resetPassword,
     onError: (error) => {
-      const msg = error instanceof Error ? error.message : 'Đổi mật khẩu thất bại. Vui lòng thử lại.'
-      toast.error(msg)
+      toast.error(error.message)
     },
     onSuccess: () => {
       toast.success('Mật khẩu tài khoản đã được thay đổi thành công.')
@@ -42,8 +42,11 @@ export function ResetPasswordForm({
 
   const form = useForm({
     defaultValues: {
-      password: '',
-      confirmPassword: '',
+      new_password: '',
+      confirm_password: '',
+    },
+    validators: {
+      onChange: resetPasswordReqSchema,
     },
     onSubmit: ({ value }) => {
       if (!reset_token) {
@@ -54,8 +57,8 @@ export function ResetPasswordForm({
       resetPasswordMutation.mutate({
         data: {
           reset_token,
-          new_password: value.password,
-          confirm_password: value.confirmPassword,
+          new_password: value.new_password,
+          confirm_password: value.confirm_password,
         },
       })
     },
@@ -84,15 +87,7 @@ export function ResetPasswordForm({
       >
         <FieldGroup>
           <form.Field
-            name="password"
-            validators={{
-              onChange: ({ value }) => {
-                if (!value) return { message: 'Vui lòng nhập mật khẩu mới.' }
-                if (value.length < 8)
-                  return { message: 'Mật khẩu mới phải có ít nhất 8 ký tự.' }
-                return undefined
-              },
-            }}
+            name="new_password"
             children={(field) => {
               const isInvalid =
                 field.state.meta.isTouched && field.state.meta.errors.length > 0
@@ -122,17 +117,7 @@ export function ResetPasswordForm({
           />
 
           <form.Field
-            name="confirmPassword"
-            validators={{
-              onChangeListenTo: ['password'],
-              onChange: ({ value, fieldApi }) => {
-                if (!value)
-                  return { message: 'Vui lòng xác nhận mật khẩu mới.' }
-                if (value !== fieldApi.form.getFieldValue('password'))
-                  return { message: 'Mật khẩu xác nhận chưa khớp.' }
-                return undefined
-              },
-            }}
+            name="confirm_password"
             children={(field) => {
               const isInvalid =
                 field.state.meta.isTouched && field.state.meta.errors.length > 0

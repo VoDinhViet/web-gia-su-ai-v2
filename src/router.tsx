@@ -6,7 +6,13 @@ import { DefaultCatchBoundary } from './components/shared/DefaultCatchBoundary'
 import { NotFound } from './components/shared/NotFound'
 
 export function getRouter() {
-  const queryClient = new QueryClient()
+  const queryClient = new QueryClient({
+    defaultOptions: {
+      queries: {
+        refetchOnWindowFocus: false,
+      },
+    },
+  })
 
   const router = createRouter({
     routeTree,

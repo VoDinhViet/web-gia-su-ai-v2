@@ -5,7 +5,7 @@ const passwordSchema = z
   .min(8, 'Mật khẩu phải có ít nhất 8 ký tự.')
   .regex(
     /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z\d]).+$/,
-    'Mật khẩu phải có chữ hoa, chữ thường, số và ký tự đặc biệt.',
+    'Mật khẩu phải bao gồm: chữ hoa, chữ thường, số và ký tự đặc biệt.',
   )
 
 export const registerReqSchema = z

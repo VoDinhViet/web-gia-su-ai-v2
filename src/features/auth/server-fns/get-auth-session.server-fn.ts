@@ -7,9 +7,9 @@ export const getAuthSession = createServerFn({ method: 'GET' }).handler(async ()
   const accessToken = session.data.accessToken
 
   return {
-    isAuthenticated: true,
-    accessToken: accessToken ?? 'mock-token',
-    userId: session.data.userId ?? 'demo-user-id',
-    email: session.data.email ?? 'demo.user@hanei.edu.vn',
+    isAuthenticated: !!accessToken,
+    accessToken: accessToken,
+    userId: session.data.userId,
+    email: session.data.email,
   }
 })

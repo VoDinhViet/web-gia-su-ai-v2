@@ -9,22 +9,16 @@ export const sendOtp = createServerFn({ method: 'POST' })
   .inputValidator(sendOtpReqSchema)
   .handler(async ({ data }) => {
     try {
-      return await axiosInstance.post<SendOtpRes, SendOtpRes>(
+      const response = await axiosInstance.post<SendOtpRes>(
         '/api/v1/auth/otps',
         data,
       )
+      return response.data
     } catch (error) {
       if (axios.isAxiosError(error)) {
-        const message =
-          typeof error.response?.data === 'object' &&
-          error.response?.data !== null &&
-          'message' in error.response.data
-            ? String(error.response.data.message)
-            : null
-
-        if (message) {
-          throw new Error(message)
-        }
+        throw new Error(
+          error.response?.data.detail ?? 'Gửi OTP thất bại. Vui lòng thử lại.',
+        )
       }
 
       throw error

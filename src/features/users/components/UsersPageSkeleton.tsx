@@ -38,10 +38,7 @@ export function UsersPageSkeleton() {
                 <div key={rowIndex} className="p-5 flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     <Skeleton className="h-10 w-10 rounded-full" />
-                    <div className="space-y-1">
-                      <Skeleton className="h-4 w-32" />
-                      <Skeleton className="h-3 w-16" />
-                    </div>
+                    <Skeleton className="h-4 w-32" />
                   </div>
                   <Skeleton className="h-4 w-40" />
                   <Skeleton className="h-6 w-20 rounded-md" />

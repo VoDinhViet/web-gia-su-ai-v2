@@ -1,3 +1,4 @@
+import * as React from 'react'
 import { MdOutlineTimeline, MdOutlineSearch } from 'react-icons/md'
 import { Button } from '#/components/ui/button'
 import {
@@ -8,26 +9,37 @@ import {
   SelectValue,
 } from '#/components/ui/select'
 
-import type { UserRole, UserStatus } from '#/features/users/types/user.types'
+import type { UsersSearch } from '#/features/users/schemas/users-search-schema'
 import { Input } from '#/components/ui/input'
 
 interface UserFiltersProps {
-  search: string
-  onSearchChange: (value: string) => void
-  roleFilter: 'all' | UserRole
-  onRoleFilterChange: (value: 'all' | UserRole) => void
-  statusFilter: 'all' | UserStatus
-  onStatusFilterChange: (value: 'all' | UserStatus) => void
+  filters: UsersSearch
+  onFiltersChange: (value: Partial<UsersSearch>) => void
 }
 
 export function UserFilters({
-  search,
-  onSearchChange,
-  roleFilter,
-  onRoleFilterChange,
-  statusFilter,
-  onStatusFilterChange,
+  filters,
+  onFiltersChange,
 }: UserFiltersProps) {
+  const { search = '', role = 'all', status = 'all' } = filters
+  const [localSearch, setLocalSearch] = React.useState(search)
+
+  // Sync local input with URL search param
+  React.useEffect(() => {
+    setLocalSearch(search)
+  }, [search])
+
+  // Debounce search
+  React.useEffect(() => {
+    const timer = setTimeout(() => {
+      if (localSearch !== search) {
+        onFiltersChange({ search: localSearch })
+      }
+    }, 500)
+
+    return () => clearTimeout(timer)
+  }, [localSearch, search, onFiltersChange])
+
   return (
     <div className="flex flex-wrap items-center gap-3">
       <div className="relative flex-1 min-w-[240px]">
@@ -36,14 +48,14 @@ export function UserFilters({
           type="text"
           className="pl-10"
           placeholder="Tìm theo tên hoặc email..."
-          value={search}
-          onChange={(e) => onSearchChange(e.target.value)}
+          value={localSearch}
+          onChange={(e) => setLocalSearch(e.target.value)}
         />
       </div>
 
       <Select
-        value={roleFilter}
-        onValueChange={(v) => onRoleFilterChange(v as any)}
+        value={role}
+        onValueChange={(v) => onFiltersChange({ role: v })}
       >
         <SelectTrigger className="w-[160px]">
           <SelectValue placeholder="Vai trò" />
@@ -57,8 +69,8 @@ export function UserFilters({
       </Select>
 
       <Select
-        value={statusFilter}
-        onValueChange={(v) => onStatusFilterChange(v as any)}
+        value={status}
+        onValueChange={(v) => onFiltersChange({ status: v })}
       >
         <SelectTrigger className="w-[160px]">
           <SelectValue placeholder="Trạng thái" />

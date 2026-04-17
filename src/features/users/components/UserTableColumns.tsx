@@ -34,20 +34,15 @@ const badgeColor: Record<UserRole, string> = {
 const columnHelper = createColumnHelper<User>()
 
 export const userTableColumns = [
-  columnHelper.accessor('fullName', {
+  columnHelper.accessor('full_name', {
     header: 'Họ và tên',
     cell: (info) => (
       <div className="flex items-center gap-3">
-        <Avatar className="size-10 ring-2 ring-background transition-transform group-hover:scale-105">
-          <AvatarFallback className="bg-muted font-bold text-primary">
-            {info.getValue().charAt(0)}
-          </AvatarFallback>
+        <Avatar className="size-10">
+          <AvatarFallback>{info.getValue().charAt(0)}</AvatarFallback>
         </Avatar>
         <div>
           <p className="font-bold ">{info.getValue()}</p>
-          <p className="text-[10px] uppercase tracking-wide text-muted-foreground">
-            ID: {info.row.original.id}
-          </p>
         </div>
       </div>
     ),
@@ -70,11 +65,11 @@ export const userTableColumns = [
       </span>
     ),
   }),
-  columnHelper.accessor('joinedAt', {
+  columnHelper.accessor('created_at', {
     header: 'Ngày tham gia',
     cell: (info) => (
       <div className="text-center text-sm text-muted-foreground">
-        {info.getValue()}
+        {new Intl.DateTimeFormat('vi-VN').format(new Date(info.getValue()))}
       </div>
     ),
   }),

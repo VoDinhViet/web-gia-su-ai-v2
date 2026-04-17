@@ -1,4 +1,5 @@
-import { flexRender, useReactTable, getCoreRowModel, getPaginationRowModel } from '@tanstack/react-table'
+import { flexRender, useReactTable, getCoreRowModel } from '@tanstack/react-table'
+import { cn } from '#/lib/utils'
 import type { ColumnDef } from '@tanstack/react-table'
 import { DataTablePagination } from '#/components/ui/data-table-pagination'
 import {
@@ -10,29 +11,47 @@ import {
   TableRow,
 } from '#/components/ui/table'
 
+import type { PaginationMeta } from '#/lib/api.types'
+
 interface UserTableProps<TData> {
   data: TData[]
   columns: ColumnDef<TData, any>[]
+  meta: PaginationMeta
+  onPageChange: (page: number) => void
+  onPageSizeChange: (pageSize: number) => void
+  isPending?: boolean
 }
 
-export function UserTable<TData>({ data, columns }: UserTableProps<TData>) {
+export function UserTable<TData>({ 
+  data, 
+  columns, 
+  meta,
+  onPageChange,
+  onPageSizeChange,
+  isPending
+}: UserTableProps<TData>) {
   const table = useReactTable({
     data,
     columns,
     getCoreRowModel: getCoreRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
-    initialState: {
+    manualPagination: true,
+    pageCount: meta.total_pages,
+    state: {
       pagination: {
-        pageSize: 6,
+        pageIndex: meta.current_page - 1,
+        pageSize: meta.page_size,
       },
     },
   })
 
-  const totalRecords = table.getFilteredRowModel().rows.length
+  const totalRecords = meta.total_items
 
   return (
     <>
-      <div className="overflow-x-auto">
+      <div className={cn(
+        "overflow-x-auto transition-opacity duration-200",
+        isPending ? "opacity-50 pointer-events-none" : "opacity-100"
+      )}>
         <Table>
           <TableHeader className="bg-muted/50">
             {table.getHeaderGroups().map((headerGroup) => (
@@ -81,9 +100,9 @@ export function UserTable<TData>({ data, columns }: UserTableProps<TData>) {
         <DataTablePagination 
           table={table}
           totalRecords={totalRecords}
-          onPageChange={(page) => table.setPageIndex(page - 1)}
-          onPageSizeChange={(size) => table.setPageSize(size)}
-          pageSizeOptions={[6, 12, 24, 48]}
+          onPageChange={onPageChange}
+          onPageSizeChange={onPageSizeChange}
+          pageSizeOptions={[10, 20, 50, 100]}
         />
       </div>
     </>

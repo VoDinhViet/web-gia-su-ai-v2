@@ -7,7 +7,7 @@ export const Route = createFileRoute('/(auth)')({
     const session = await getAuthSession()
 
     if (session.isAuthenticated) {
-      throw redirect({ to: '/users' })
+      throw redirect({ to: '/courses' })
     }
   },
   component: AuthLayout,

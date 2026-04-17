@@ -9,22 +9,16 @@ export const verifyOtp = createServerFn({ method: 'POST' })
   .inputValidator(verifyOtpReqSchema)
   .handler(async ({ data }) => {
     try {
-      return await axiosInstance.post<VerifyOtpRes, VerifyOtpRes>(
-        'https://be.troly.hanei.edu.vn/api/v1/auth/otps/verify',
+      const response = await axiosInstance.post<VerifyOtpRes>(
+        '/api/v1/auth/otps/verify',
         data,
       )
+      return response.data
     } catch (error) {
       if (axios.isAxiosError(error)) {
-        const message =
-          typeof error.response?.data === 'object' &&
-          error.response?.data !== null &&
-          'message' in error.response.data
-            ? String(error.response.data.message)
-            : null
-
-        if (message) {
-          throw new Error(message)
-        }
+        throw new Error(
+          error.response?.data.detail ?? 'Xác thực OTP thất bại. Vui lòng thử lại.',
+        )
       }
 
       throw error

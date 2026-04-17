@@ -5,73 +5,29 @@ import axiosInstance from '#/lib/axios'
 import { useAppSession } from '#/hooks/use-app-session'
 import type { Profile } from '#/features/auth/types/auth.types'
 
-function buildFallbackProfile({
-  userId,
-  email,
-}: {
-  userId?: string
-  email?: string
-}): Profile {
-  const resolvedEmail = email ?? 'demo.user@hanei.edu.vn'
-  const resolvedUserId = userId ?? 'demo-user-id'
-  const username = resolvedEmail.split('@')[0] || 'demo.user'
-  const fullName = username
-    .split(/[._-]/)
-    .filter(Boolean)
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-    .join(' ')
-
-  return {
-    avatar_url: null,
-    bio: 'Temporary fallback profile while API /users/me is unavailable.',
-    created_at: null,
-    email: resolvedEmail,
-    email_verified: true,
-    full_name: fullName || 'Musharof Chowdhur',
-    is_verify: true,
-    last_login: null,
-    preferences: {
-      language: 'vi',
-      theme: 'light',
-    },
-    role: 'user',
-    status: 'active',
-    update_at: null,
-    user_id: resolvedUserId,
-    username,
-  }
-}
-
 export const getProfile = createServerFn({ method: 'GET' }).handler(
-  async (): Promise<Profile> => {
+  async (): Promise<Profile | null> => {
     const session = await useAppSession()
     const accessToken = session.data.accessToken
 
     if (!accessToken) {
-      return buildFallbackProfile({
-        userId: session.data.userId,
-        email: session.data.email,
-      })
+      return null
     }
 
     try {
-      return await axiosInstance.get<Profile, Profile>('/api/v1/users/me', {
+      const response = await axiosInstance.get<Profile>('/api/v1/users/me', {
         headers: {
           Authorization: `Bearer ${accessToken}`,
         },
       })
+
+      return response.data
     } catch (error) {
       if (axios.isAxiosError(error) && error.response?.status === 401) {
-        return buildFallbackProfile({
-          userId: session.data.userId,
-          email: session.data.email,
-        })
+        return null
       }
 
-      return buildFallbackProfile({
-        userId: session.data.userId,
-        email: session.data.email,
-      })
+      return null
     }
   },
 )

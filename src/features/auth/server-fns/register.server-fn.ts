@@ -9,24 +9,18 @@ export const registerWithEmailPassword = createServerFn({ method: 'POST' })
   .inputValidator(registerReqSchema)
   .handler(async ({ data }) => {
     try {
-      return await axiosInstance.post<RegisterRes, RegisterRes>(
+      const response = await axiosInstance.post<RegisterRes>(
         '/api/v1/auth/register',
         data,
       )
+      return response.data
     } catch (error) {
       console.log(error)
       if (axios.isAxiosError(error)) {
-        console.log(error.response?.data)
-        const message =
-          typeof error.response?.data === 'object' &&
-          error.response?.data !== null &&
-          'message' in error.response.data
-            ? String(error.response.data.message)
-            : null
-
-        if (message) {
-          throw new Error(message)
-        }
+        throw new Error(
+          error.response?.data.detail ??
+          'Đăng ký thất bại. Vui lòng thử lại.',
+        )
       }
 
       throw error
