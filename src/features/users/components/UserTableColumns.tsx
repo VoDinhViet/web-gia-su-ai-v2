@@ -1,9 +1,7 @@
 import { createColumnHelper } from '@tanstack/react-table'
-import { MdOutlineMoreVert, MdOutlineEdit, MdOutlineLock } from 'react-icons/md'
-import { Button } from '#/components/ui/button'
 import { Avatar, AvatarFallback } from '#/components/ui/avatar'
-
 import type { User, UserRole, UserStatus } from '#/features/users/types/user.types'
+import { UserTableActions } from './UserTableActions'
 
 const roleLabel: Record<UserRole, string> = {
   student: 'Học sinh',
@@ -92,30 +90,6 @@ export const userTableColumns = [
   columnHelper.display({
     id: 'actions',
     header: () => <div className="text-right">Tác vụ</div>,
-    cell: () => (
-      <div className="flex justify-end space-x-1">
-        <Button
-          variant="ghost"
-          size="icon"
-          className="h-9 w-9 text-muted-foreground hover:bg-primary/10 hover:text-primary"
-        >
-          <MdOutlineEdit className="size-4" />
-        </Button>
-        <Button
-          variant="ghost"
-          size="icon"
-          className="h-9 w-9 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
-        >
-          <MdOutlineLock className="size-4" />
-        </Button>
-        <Button
-          variant="ghost"
-          size="icon"
-          className="h-9 w-9 text-muted-foreground hover:bg-muted"
-        >
-          <MdOutlineMoreVert className="size-4" />
-        </Button>
-      </div>
-    ),
+    cell: (info) => <UserTableActions user={info.row.original} />,
   }),
 ]

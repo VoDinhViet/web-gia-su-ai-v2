@@ -20,18 +20,14 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '#/components/ui/breadcrumb'
-import { Link } from '@tanstack/react-router'
-import {
-  usersQueryOptions,
-} from '#/features/users/server-fns/users-query-options'
+import { Link, useSearch, useNavigate } from '@tanstack/react-router'
+import { usersQueryOptions } from '#/features/users/server-fns/users-query-options'
 import { DEFAULT_PAGINATION_META } from '#/constants/pagination.constants'
 import { UserFilters } from './UserFilters'
 import { UserTable } from './UserTable'
 import { UserStatsCards } from './UserStatsCards'
 import { userTableColumns } from './UserTableColumns'
 import type { UsersSearch } from '#/features/users/schemas/users-search-schema'
-
-import { useSearch, useNavigate } from '@tanstack/react-router'
 
 export function UsersPage() {
   const navigate = useNavigate({ from: '/users' })

@@ -1,4 +1,5 @@
 export { getUsers } from '#/features/users/server-fns/get-users.server-fn'
+export { switchRole } from '#/features/users/server-fns/switch-role.server-fn'
 export { usersQueryOptions } from '#/features/users/server-fns/users-query-options'
 export { usersMock } from '#/features/users/utils/users.mock'
 export { UserFilters } from '#/features/users/components/UserFilters'
@@ -9,4 +10,5 @@ export { UsersPage } from '#/features/users/components/UsersPage'
 export { UsersPageSkeleton } from '#/features/users/components/UsersPageSkeleton'
 
 export type { User, UserRole, UserStatus } from '#/features/users/types/user.types'
+export { switchRoleReqSchema } from '#/features/users/schemas/switch-role-req-schema'
 export type { PaginatedResponse, PaginationMeta } from '#/lib/api.types'

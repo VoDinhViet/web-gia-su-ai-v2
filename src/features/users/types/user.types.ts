@@ -1,7 +1,17 @@
 import type { PaginatedResponse } from '#/lib/api.types'
 
-export type UserRole = 'student' | 'teacher' | 'parent' | 'admin'
-export type UserStatus = 'active' | 'pending' | 'suspended'
+export enum UserRole {
+  STUDENT = 'student',
+  TEACHER = 'teacher',
+  PARENT = 'parent',
+  ADMIN = 'admin',
+}
+
+export enum UserStatus {
+  ACTIVE = 'active',
+  PENDING = 'pending',
+  SUSPENDED = 'suspended',
+}
 
 export type User = {
   user_id: string
